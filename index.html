@@ -3,708 +3,792 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Thailand Tourism Data Story | From Recovery to Reallocation</title>
+  <title>Thailand Tourism Brief · Q1 2570 Reallocation Proposal</title>
   <style>
     :root {
-      --forest: #0f2a24;
-      --forest2: #173d35;
-      --emerald: #059669;
-      --emerald-bright: #10b981;
-      --emerald-soft: rgba(5, 150, 105, 0.12);
-      --amber: #d97706;
-      --amber-soft: rgba(217, 119, 6, 0.14);
-      --coral: #dc2626;
-      --coral-soft: rgba(220, 38, 38, 0.11);
-      --slate: #5b6e68;
-      --ink: #172622;
-      --muted: #5f706b;
-      --line: #d9e3df;
-      --paper: #f5f8f6;
-      --white: #ffffff;
-      --shadow: 0 12px 32px rgba(15, 42, 36, 0.08);
-      --radius: 16px;
+      --bg: #faf6f0;
+      --surface: #ffffff;
+      --surface-warm: #f4ede3;
+      --ink: #1f1a17;
+      --ink-soft: #4a423c;
+      --muted: #786f66;
+      --border: #e5dbd0;
+      --terra: #c2410c;
+      --terra-soft: rgba(194, 65, 12, 0.11);
+      --sage: #0f766e;
+      --sage-soft: rgba(15, 118, 110, 0.12);
+      --gold: #b45309;
+      --indigo: #2c4257;
+      --shadow: 0 10px 30px rgba(31, 26, 23, 0.06);
+      --radius: 18px;
     }
 
     * { box-sizing: border-box; }
-    html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
     body {
       margin: 0;
-      font-family: "Noto Sans Thai", "Leelawadee UI", Arial, sans-serif;
+      font-family: "Noto Sans Thai", "Leelawadee UI", -apple-system, BlinkMacSystemFont, sans-serif;
+      background: var(--bg);
       color: var(--ink);
-      background: var(--paper);
-      line-height: 1.65;
-      overflow-x: hidden;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.6;
     }
 
-    #progress {
-      position: fixed;
-      top: 0; left: 0;
-      height: 4px; width: 0%;
-      background: linear-gradient(90deg, var(--emerald-bright), var(--amber));
-      z-index: 1000;
-      transition: width 0.12s linear;
+    /* Minimalist Editorial Masthead */
+    .masthead {
+      background: rgba(250, 246, 240, 0.92);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+      position: sticky;
+      top: 0;
+      z-index: 50;
     }
 
-    header {
-      position: sticky; top: 0; z-index: 900;
-      background: rgba(255, 255, 255, 0.94);
-      backdrop-filter: blur(10px);
-      border-bottom: 1px solid var(--line);
+    .masthead-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
     }
 
-    .header-inner {
-      max-width: 1180px; margin: 0 auto;
-      padding: 12px 24px;
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 14px; flex-wrap: wrap;
+    .edition-tag {
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terra);
+      background: var(--terra-soft);
+      padding: 4px 10px;
+      border-radius: 6px;
     }
 
-    .brand {
-      font-size: 13px; font-weight: 800; letter-spacing: 0.11em;
-      color: var(--forest);
-      display: flex; align-items: center; gap: 10px;
+    .masthead-title {
+      font-size: 14px;
+      font-weight: 800;
+      color: var(--ink);
+      letter-spacing: 0.02em;
     }
 
-    .brand-dot {
-      width: 9px; height: 9px; border-radius: 50%;
-      background: var(--emerald);
-      box-shadow: 0 0 0 4px rgba(5, 150, 105, 0.18);
-      animation: pulseDot 2.2s infinite;
+    .masthead-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      color: var(--muted);
     }
 
-    @keyframes pulseDot {
-      0%, 100% { box-shadow: 0 0 0 3px rgba(5, 150, 105, 0.18); }
-      50% { box-shadow: 0 0 0 7px rgba(5, 150, 105, 0.05); }
+    .slide-counter {
+      font-weight: 800;
+      color: var(--ink);
+      font-variant-numeric: tabular-nums;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 4px 11px;
+      border-radius: 999px;
     }
 
-    .header-controls { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; }
-
-    .nav { display: flex; align-items: center; gap: 6px; }
-    .nav a {
-      text-decoration: none; font-size: 13px; font-weight: 700;
-      color: var(--muted); padding: 6px 12px; border-radius: 999px;
-      transition: all 0.2s ease;
-    }
-    .nav a:hover { color: var(--forest); background: #e6efeb; }
-    .nav a.active { color: var(--white); background: var(--forest); }
-
-    .btn {
-      appearance: none;
-      border: 1px solid var(--line);
-      background: var(--white); color: var(--forest);
-      font-family: inherit; font-size: 13px; font-weight: 700;
-      padding: 7px 14px; border-radius: 999px;
-      cursor: pointer; display: inline-flex; align-items: center; gap: 7px;
-      transition: all 0.2s ease;
-    }
-    .btn:hover { border-color: var(--forest); transform: translateY(-1px); }
-
-    .btn-primary {
-      background: var(--emerald); border-color: var(--emerald); color: var(--white);
-      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.28);
-    }
-    .btn-primary:hover { background: #047857; border-color: #047857; color: var(--white); }
-    .btn-primary.playing { background: var(--forest); border-color: var(--forest); }
-    .btn-mini { font-size: 12px; padding: 5px 11px; }
-
-    /* Story HUD */
-    #storyHud {
-      position: fixed; bottom: 20px; right: 20px; z-index: 950;
-      background: rgba(15, 42, 36, 0.95); color: var(--white);
-      padding: 12px 16px; border-radius: 14px;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.22);
-      display: flex; align-items: center; gap: 12px; font-size: 13px;
-      opacity: 0; pointer-events: none; transform: translateY(14px);
-      transition: opacity 0.3s ease, transform 0.3s ease;
-    }
-    #storyHud.show { opacity: 1; pointer-events: auto; transform: translateY(0); }
-    .hud-bar-wrap { width: 120px; height: 6px; background: rgba(255,255,255,0.2); border-radius: 999px; overflow: hidden; }
-    .hud-bar { height: 100%; width: 0%; background: linear-gradient(90deg, #34d399, #fbbf24); transition: width 0.1s linear; }
-    .hud-stop {
-      background: rgba(255,255,255,0.15); color: #fff; border: none; border-radius: 8px;
-      padding: 4px 10px; font-family: inherit; font-size: 12px; font-weight: 700; cursor: pointer;
-    }
-    .hud-stop:hover { background: rgba(255,255,255,0.28); }
-
-    /* Hero */
-    .hero {
-      background: radial-gradient(circle at 84% 18%, rgba(16, 185, 129, 0.22), transparent 46%),
-                  radial-gradient(circle at 15% 88%, rgba(217, 119, 6, 0.16), transparent 42%),
-                  linear-gradient(135deg, var(--forest) 0%, var(--forest2) 100%);
-      color: var(--white);
-      padding: 70px 24px 66px;
-      position: relative; overflow: hidden;
-    }
-    .hero-inner { max-width: 1180px; margin: 0 auto; }
-    .eyebrow {
-      font-size: 12px; font-weight: 800; letter-spacing: 0.16em; color: #fbbf24;
-      margin-bottom: 14px; opacity: 0; transform: translateY(14px);
-      animation: heroFadeUp 0.65s ease forwards;
-    }
-    .hero h1 {
-      margin: 0 0 18px;
-      font-size: clamp(30px, 4.4vw, 50px);
-      line-height: 1.14; letter-spacing: -0.02em; font-weight: 800;
-      opacity: 0; transform: translateY(18px);
-      animation: heroFadeUp 0.7s ease 0.1s forwards;
-    }
-    .hero h1 span.accent { color: #6ee7b7; display: block; margin-top: 4px; }
-    .hero-sub {
-      max-width: 740px; font-size: clamp(15.5px, 1.8vw, 18.5px);
-      color: rgba(255,255,255,0.88); margin: 0 0 24px;
-      opacity: 0; transform: translateY(18px);
-      animation: heroFadeUp 0.7s ease 0.2s forwards;
-    }
-    .hero-meta {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 28px;
-      opacity: 0; transform: translateY(16px);
-      animation: heroFadeUp 0.7s ease 0.3s forwards;
-    }
-    .pill {
-      font-size: 12px; font-weight: 700; padding: 6px 13px; border-radius: 999px;
-      background: rgba(255,255,255,0.1); border: 1px solid rgba(255,255,255,0.18);
-      color: rgba(255,255,255,0.92);
-    }
-    .hero-actions {
-      display: flex; flex-wrap: wrap; gap: 12px;
-      opacity: 0; transform: translateY(16px);
-      animation: heroFadeUp 0.7s ease 0.4s forwards;
-    }
-    .btn-hero-ghost {
-      background: rgba(255,255,255,0.1); border-color: rgba(255,255,255,0.28);
-      color: var(--white); text-decoration: none;
-    }
-    .btn-hero-ghost:hover { background: rgba(255,255,255,0.18); border-color: #fff; color: #fff; }
-
-    @keyframes heroFadeUp { to { opacity: 1; transform: translateY(0); } }
-
-    /* Main & Story Sections */
-    main { max-width: 1180px; margin: 0 auto; padding: 36px 24px 64px; }
-    section.story {
-      display: grid;
-      grid-template-columns: minmax(290px, 0.92fr) minmax(320px, 1.42fr);
-      gap: 32px; align-items: start;
-      padding: 46px 0;
-      border-bottom: 1px solid var(--line);
-    }
-    section.story:last-of-type { border-bottom: none; }
-    @media (max-width: 920px) {
-      section.story { grid-template-columns: 1fr; padding: 34px 0; }
-    }
-
-    .reveal {
-      opacity: 0; transform: translateY(24px);
-      transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
-    }
-    .reveal.visible { opacity: 1; transform: translateY(0); }
-    .reveal-delay-1 { transition-delay: 0.12s; }
-
-    .chapter {
-      font-size: 12px; font-weight: 800; letter-spacing: 0.13em;
-      color: var(--emerald); margin-bottom: 10px;
-    }
-    .narrative h2 {
-      margin: 0 0 14px; font-size: clamp(24px, 2.5vw, 31px);
-      line-height: 1.25; color: var(--forest);
-    }
-    .narrative p { margin: 0 0 14px; font-size: 15px; color: var(--ink); }
-
-    .explain-box {
-      background: #eaf3ef; border-left: 3px solid var(--emerald);
-      padding: 12px 15px; border-radius: 0 10px 10px 0;
-      font-size: 13.5px; color: var(--forest2); margin: 16px 0;
-    }
-
-    .callout {
-      background: var(--white); border: 1px solid var(--line);
-      border-left: 4px solid var(--amber);
-      padding: 14px 16px; border-radius: 12px;
-      box-shadow: 0 4px 14px rgba(15, 42, 36, 0.04); margin-top: 16px;
-    }
-    .callout-label { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: var(--amber); margin-bottom: 4px; }
-    .callout-text { font-size: 14.5px; font-weight: 700; color: var(--forest); margin: 0; }
-
-    .visual {
-      background: var(--white); border: 1px solid var(--line);
-      border-radius: var(--radius); padding: 24px; box-shadow: var(--shadow);
+    /* Main Presentation Stage */
+    .stage-wrap {
+      flex: 1;
+      max-width: 1140px;
+      width: 100%;
+      margin: 0 auto;
+      padding: 26px 24px 110px;
       position: relative;
     }
-    .visual-head {
-      display: flex; justify-content: space-between; align-items: flex-start;
-      gap: 12px; flex-wrap: wrap; margin-bottom: 14px;
-    }
-    .visual h3 { margin: 0 0 4px; font-size: 19px; color: var(--forest); }
-    .visual-sub { margin: 0; font-size: 13px; color: var(--muted); }
-    .scene-tools { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
 
-    .chart-wrap { position: relative; width: 100%; }
-    svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
-    .caption {
-      margin-top: 12px; font-size: 12px; color: var(--muted);
-      border-top: 1px dashed var(--line); padding-top: 10px;
+    .slide {
+      display: none;
+      animation: slideEnter 0.45s cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    /* KPI Row */
-    .kpi-grid {
-      display: grid; grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 12px; margin-bottom: 16px;
+    .slide.active {
+      display: block;
     }
-    @media (max-width: 540px) { .kpi-grid { grid-template-columns: 1fr; } }
-    .kpi-card {
-      background: #f6faf8; border: 1px solid var(--line); border-radius: 12px;
-      padding: 14px 16px;
+
+    @keyframes slideEnter {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
     }
-    .kpi-card.emerald { border-top: 3px solid var(--emerald); }
-    .kpi-card.amber { border-top: 3px solid var(--amber); }
-    .kpi-label { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
-    .kpi-val {
-      font-size: 28px; font-weight: 800; margin: 3px 0 2px;
+
+    /* Editorial Slide Header */
+    .slide-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 22px;
+      padding-bottom: 16px;
+      border-bottom: 2px solid var(--ink);
+    }
+
+    .slide-kicker {
+      font-size: 12px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--terra);
+      margin-bottom: 6px;
+    }
+
+    .slide-title {
+      margin: 0;
+      font-size: clamp(26px, 3.2vw, 38px);
+      line-height: 1.18;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      font-weight: 800;
+    }
+
+    .slide-lead {
+      margin: 8px 0 0;
+      max-width: 760px;
+      font-size: 15.5px;
+      color: var(--ink-soft);
+    }
+
+    .btn-ghost {
+      appearance: none;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--ink);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 8px;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: all 0.18s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--ink);
+      background: var(--surface-warm);
+    }
+
+    /* Stat Strip (Slide 1) */
+    .stat-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+      margin-bottom: 18px;
+    }
+    @media (max-width: 720px) { .stat-strip { grid-template-columns: 1fr; } }
+
+    .stat-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+    }
+    .stat-box.accent-terra { border-left: 4px solid var(--terra); }
+    .stat-box.accent-sage { border-left: 4px solid var(--sage); }
+    .stat-box.accent-indigo { border-left: 4px solid var(--indigo); }
+
+    .stat-label { font-size: 11.5px; font-weight: 700; color: var(--muted); }
+    .stat-num {
+      font-size: 29px;
+      font-weight: 800;
+      color: var(--ink);
+      margin: 2px 0;
       font-variant-numeric: tabular-nums;
     }
-    .kpi-card.emerald .kpi-val { color: var(--forest); }
-    .kpi-card.amber .kpi-val { color: var(--amber); }
-    .kpi-desc { font-size: 12px; color: var(--muted); }
+    .stat-box.accent-terra .stat-num { color: var(--terra); }
+    .stat-box.accent-sage .stat-num { color: var(--sage); }
+    .stat-sub { font-size: 12px; color: var(--muted); }
 
-    /* Ticker & Scrubber */
-    .ticker-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap;
-      background: #f5f9f7; border: 1px solid var(--line); border-radius: 10px;
-      padding: 9px 14px; margin-bottom: 10px; font-size: 13px;
+    /* Cards & Panels */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow);
+      position: relative;
     }
-    .ticker-date { font-size: 14.5px; font-weight: 800; color: var(--forest); min-width: 90px; }
-    .ticker-vals { display: flex; gap: 14px; flex-wrap: wrap; font-weight: 700; }
-    .scrubber-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
-    .scrubber-row input[type="range"] { flex: 1; accent-color: var(--emerald); cursor: pointer; }
 
-    /* Tooltip */
-    .chart-tooltip {
-      position: absolute; pointer-events: none;
-      background: rgba(15, 42, 36, 0.95); color: var(--white);
-      padding: 8px 11px; border-radius: 9px; font-size: 12px; line-height: 1.45;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      opacity: 0; transform: translate(-50%, -115%);
-      transition: opacity 0.14s ease; white-space: nowrap; z-index: 20;
+    .panel-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
     }
-    .chart-tooltip.show { opacity: 1; }
+    .panel-title { font-size: 16px; font-weight: 800; color: var(--ink); margin: 0; }
+    .panel-sub { font-size: 12.5px; color: var(--muted); margin: 2px 0 0; }
 
-    /* Scene 2 Split Visual */
-    .s2-split {
-      display: grid; grid-template-columns: 0.85fr 1.25fr; gap: 16px;
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 0.92fr 1.28fr;
+      gap: 18px;
       align-items: stretch;
     }
-    @media (max-width: 680px) { .s2-split { grid-template-columns: 1fr; } }
-    .sub-panel {
-      background: #fafcfb; border: 1px solid var(--line); border-radius: 12px;
-      padding: 14px; position: relative;
-    }
-    .sub-panel-title { font-size: 13px; font-weight: 800; color: var(--forest); margin-bottom: 2px; }
-    .sub-panel-sub { font-size: 11.5px; color: var(--muted); margin-bottom: 10px; }
+    @media (max-width: 840px) { .grid-2 { grid-template-columns: 1fr; } }
 
-    /* Scene 3 Region Filter */
-    .filter-bar {
-      display: flex; align-items: center; justify-content: space-between;
-      gap: 10px; flex-wrap: wrap; margin: 14px 0 12px;
-      padding: 10px 12px; background: #f4f9f6; border: 1px solid var(--line); border-radius: 10px;
+    .grid-equal {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
     }
-    .filter-label { font-size: 12.5px; font-weight: 800; color: var(--forest); }
-    .filter-select {
-      font-family: inherit; font-size: 13px; font-weight: 700;
-      color: var(--forest); background: var(--white);
-      border: 1.5px solid var(--emerald); border-radius: 8px;
-      padding: 6px 12px; cursor: pointer;
+    @media (max-width: 840px) { .grid-equal { grid-template-columns: 1fr; } }
+
+    /* SVG & Tooltip */
+    .chart-wrap { position: relative; width: 100%; }
+    svg.chart { width: 100%; height: auto; display: block; overflow: visible; }
+
+    .tip {
+      position: absolute;
+      pointer-events: none;
+      background: var(--ink);
+      color: #fff;
+      padding: 8px 11px;
+      border-radius: 8px;
+      font-size: 12px;
+      line-height: 1.45;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.22);
+      opacity: 0;
+      transform: translate(-50%, -115%);
+      transition: opacity 0.14s ease;
+      white-space: nowrap;
+      z-index: 30;
+    }
+    .tip.show { opacity: 1; }
+
+    /* Scrubber */
+    .scrubber-bar {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
+      font-size: 12px;
+      color: var(--muted);
+    }
+    .scrubber-bar input[type="range"] {
+      flex: 1;
+      accent-color: var(--terra);
+      cursor: pointer;
     }
 
-    /* Scene 4 Small Multiples (6 Regions) */
+    /* Ring Gauges (Slide 2 Left) */
+    .rings-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin: 10px 0 14px;
+    }
+    .ring-card {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+    .ring-label { font-size: 12.5px; font-weight: 800; color: var(--ink); margin-top: 6px; }
+    .ring-sub { font-size: 11px; color: var(--muted); }
+
+    .insight-note {
+      background: var(--surface-warm);
+      border-left: 3px solid var(--terra);
+      padding: 11px 14px;
+      border-radius: 0 10px 10px 0;
+      font-size: 13px;
+      color: var(--ink-soft);
+      margin-top: 12px;
+    }
+
+    /* Filter Pills (Slide 3) */
+    .pill-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+    .fpill {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-soft);
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+    .fpill:hover { border-color: var(--ink); color: var(--ink); }
+    .fpill.active {
+      background: var(--sage);
+      border-color: var(--sage);
+      color: #fff;
+      box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25);
+    }
+
+    /* Slide 4: Small Multiples + Policy Brief */
     .sm-grid {
-      display: grid; grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 10px; margin-bottom: 18px;
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
     }
     @media (max-width: 680px) { .sm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-    .sm-card {
-      background: #fafcfb; border: 1px solid var(--line); border-radius: 10px;
-      padding: 10px; position: relative;
-      transition: border-color 0.3s ease, box-shadow 0.3s ease;
-    }
-    .sm-card.highlight {
-      border-color: var(--emerald);
-      background: #f1fbf6;
-      box-shadow: 0 6px 16px rgba(5, 150, 105, 0.12);
-    }
-    .sm-head { display: flex; justify-content: space-between; align-items: baseline; gap: 4px; margin-bottom: 4px; }
-    .sm-name { font-size: 12px; font-weight: 800; color: var(--forest); }
-    .sm-yoy { font-size: 13px; font-weight: 800; font-variant-numeric: tabular-nums; }
-    .sm-yoy.pos { color: var(--emerald); }
-    .sm-yoy.neg { color: var(--coral); }
 
-    /* Scene 4 Decision Card */
-    .decision {
-      background: linear-gradient(135deg, var(--forest) 0%, var(--forest2) 100%);
-      color: var(--white); border-radius: 14px; padding: 22px 24px;
-      border: 1px solid rgba(255,255,255,0.12);
-      opacity: 0.28; transform: translateY(14px);
-      transition: opacity 0.7s ease, transform 0.7s ease, box-shadow 0.7s ease;
+    .sm-tile {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 11px;
+      position: relative;
     }
-    .decision.lit {
-      opacity: 1; transform: translateY(0);
-      box-shadow: 0 14px 32px rgba(15, 42, 36, 0.26);
+    .sm-tile.best {
+      background: #eefaf7;
+      border-color: var(--sage);
+      box-shadow: 0 4px 14px rgba(15, 118, 110, 0.12);
     }
-    .decision-eyebrow { font-size: 11px; font-weight: 800; letter-spacing: 0.15em; color: #fbbf24; margin-bottom: 6px; }
-    .visual .decision h3 { color: var(--white); font-size: 22px; margin: 0 0 8px; }
-    .decision p { margin: 0 0 12px; font-size: 14px; color: rgba(255,255,255,0.9); }
-    .decision-kpis {
-      display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 10px;
+    .sm-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 4px;
     }
-    .dkpi {
-      background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.2);
-      border-radius: 10px; padding: 8px 12px; font-size: 12.5px;
-    }
-    .dkpi strong { color: #6ee7b7; font-size: 14px; }
-    .decision-note { font-size: 11.5px; color: rgba(255,255,255,0.72); border-top: 1px dashed rgba(255,255,255,0.22); padding-top: 8px; }
+    .sm-name { font-size: 12px; font-weight: 800; color: var(--ink); }
+    .sm-pct { font-size: 12.5px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .sm-pct.pos { color: var(--sage); }
+    .sm-pct.neg { color: var(--terra); }
 
-    .source-box {
-      margin-top: 28px; padding: 18px 20px;
-      background: var(--white); border: 1px solid var(--line); border-radius: 12px;
-      font-size: 12.5px; color: var(--muted);
+    .policy-brief {
+      background: var(--surface);
+      border: 2px solid var(--ink);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      opacity: 0.35;
+      transform: translateY(10px);
+      transition: opacity 0.6s ease, transform 0.6s ease;
     }
-    footer {
-      background: var(--forest); color: rgba(255,255,255,0.8);
-      padding: 20px 24px; font-size: 12.5px;
+    .policy-brief.lit {
+      opacity: 1;
+      transform: translateY(0);
     }
-    .footer-inner {
-      max-width: 1180px; margin: 0 auto;
-      display: flex; justify-content: space-between; align-items: center;
-      gap: 12px; flex-wrap: wrap;
+    .policy-badge {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 800;
+      letter-spacing: 0.14em;
+      color: #fff;
+      background: var(--terra);
+      padding: 4px 10px;
+      border-radius: 6px;
+      margin-bottom: 8px;
+    }
+    .policy-hero-num {
+      font-size: clamp(28px, 3vw, 38px);
+      font-weight: 800;
+      color: var(--sage);
+      line-height: 1.1;
+      margin: 0 0 8px;
+    }
+    .policy-text {
+      font-size: 14.5px;
+      color: var(--ink);
+      margin: 0;
+    }
+    .policy-metrics {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+    .pm-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+    }
+    .pm-lbl { font-size: 11px; color: var(--muted); font-weight: 700; }
+    .pm-val { font-size: 18px; font-weight: 800; color: var(--ink); }
+    .policy-disclaimer {
+      font-size: 11.5px;
+      color: var(--muted);
+      border-top: 1px dashed var(--border);
+      padding-top: 10px;
+    }
+
+    .source-strip {
+      margin-top: 18px;
+      font-size: 11.5px;
+      color: var(--muted);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* Fixed Bottom Presentation Dock */
+    .dock {
+      position: fixed;
+      bottom: 16px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 80;
+      background: rgba(31, 26, 23, 0.95);
+      color: #fff;
+      border-radius: 999px;
+      padding: 8px 14px;
+      box-shadow: 0 14px 36px rgba(31, 26, 23, 0.28);
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      max-width: calc(100vw - 24px);
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    .dock-btn {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.12);
+      color: #fff;
+      font-family: inherit;
+      font-size: 12.5px;
+      font-weight: 700;
+      padding: 7px 13px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: background 0.18s ease;
+      white-space: nowrap;
+    }
+    .dock-btn:hover { background: rgba(255, 255, 255, 0.24); }
+    .dock-btn:disabled { opacity: 0.35; cursor: not-allowed; }
+
+    .dock-play {
+      background: var(--terra);
+      color: #fff;
+    }
+    .dock-play:hover { background: #9a3412; }
+    .dock-play.playing { background: var(--sage); }
+
+    .step-dots {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 0 6px;
+    }
+    .sdot {
+      appearance: none;
+      border: none;
+      background: rgba(255, 255, 255, 0.18);
+      color: rgba(255, 255, 255, 0.75);
+      font-family: inherit;
+      font-size: 11.5px;
+      font-weight: 700;
+      padding: 5px 11px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      white-space: nowrap;
+    }
+    .sdot:hover { background: rgba(255, 255, 255, 0.3); color: #fff; }
+    .sdot.active {
+      background: #fff;
+      color: var(--ink);
+    }
+
+    .auto-progress {
+      width: 72px;
+      height: 5px;
+      background: rgba(255, 255, 255, 0.2);
+      border-radius: 999px;
+      overflow: hidden;
+      display: none;
+    }
+    .auto-progress.show { display: block; }
+    .auto-fill {
+      height: 100%;
+      width: 0%;
+      background: linear-gradient(90deg, #fb923c, #2dd4bf);
+      transition: width 0.1s linear;
     }
   </style>
 </head>
 <body>
-  <div id="progress"></div>
-
-  <header>
-    <div class="header-inner">
-      <div class="brand">
-        <span class="brand-dot"></span>
-        <span>THAILAND TOURISM · DATA STORY</span>
-      </div>
-      <div class="header-controls">
-        <nav class="nav" aria-label="Scene navigation">
-          <a href="#s1" data-scene="s1">01</a>
-          <a href="#s2" data-scene="s2">02</a>
-          <a href="#s3" data-scene="s3">03</a>
-          <a href="#s4" data-scene="s4">04</a>
-        </nav>
-        <button id="playStoryBtn" class="btn btn-primary" type="button">
-          ▶ เล่นเรื่องราวอัตโนมัติ (24 วิ)
-        </button>
-      </div>
+  <header class="masthead">
+    <div class="masthead-left">
+      <span class="edition-tag">DATA BRIEF · 2569–2570</span>
+      <span class="masthead-title">การท่องเที่ยวไทย: จากภาพรวมสู่การจัดสรรงบประมาณเชียงใหม่</span>
+    </div>
+    <div class="masthead-right">
+      <span>ใช้ปุ่ม ← / → เพื่อเปลี่ยนสไลด์</span>
+      <span class="slide-counter" id="slideCounter">สไลด์ 1 / 4</span>
     </div>
   </header>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="eyebrow">DATA STORYBOARD · FOUR SCENES</div>
-      <h1>
-        TOURISM IS BACK, RIGHT?
-        <span class="accent">LET'S CONSIDER REALLOCATING TO CHIANG MAI.</span>
-      </h1>
-      <p class="hero-sub">
-        จากภาพรวมรายได้ท่องเที่ยว 2.14 ล้านล้านบาทที่โตเพียง +0.7% สู่สัญญาณชะลอตัวของเมืองหลัก Top 5
-        และข้อเสนอโยกงบส่งเสริมการท่องเที่ยว +20% สู่เชียงใหม่ใน Q1 2570
-      </p>
-      <div class="hero-meta">
-        <span class="pill">กระทรวงการท่องเที่ยวและกีฬา (ชุดข้อมูล 77 จังหวัด)</span>
-        <span class="pill">ม.ค. 2566 – ก.ย. 2569 (45 เดือน · 3,465 แถว)</span>
-        <span class="pill">รายได้ราคาปัจจุบัน (ไม่ปรับเงินเฟ้อ)</span>
-      </div>
-      <div class="hero-actions">
-        <button id="heroPlayBtn" class="btn btn-primary" type="button">
-          ▶ เริ่มชมแอนิเมชันทั้ง 4 ซีน (24 วินาที)
-        </button>
-        <a href="#s1" class="btn btn-hero-ghost">
-          ↓ เลื่อนดูทีละซีน
-        </a>
-      </div>
-    </div>
-  </section>
-
-  <main>
-    <!-- SCENE 1 -->
-    <section id="s1" class="story">
-      <div class="narrative reveal">
-        <div class="chapter">01 · เริ่มต้น · TOURISM IS BACK, RIGHT?</div>
-        <h2>“ท่องเที่ยวฟื้นแล้วใช่ไหม?”</h2>
-        <p>
-          หากมองตัวเลขภาพรวม รายได้จากการท่องเที่ยวของไทยช่วง <strong>ม.ค.–ก.ย. 2569</strong>
-          อยู่ที่ <strong>2.14 ล้านล้านบาท</strong> (2,136,818 ล้านบาท) ซึ่งดูเหมือนสูงมาก
-          แต่เมื่อเทียบกับช่วงเดียวกันของปีก่อนกลับเติบโตเพียง <strong>+0.7%</strong> เท่านั้น
-        </p>
-        <p>
-          เส้นแนวโน้มรายเดือนตลอด 45 เดือน (ม.ค. 2566 – ก.ย. 2569) แสดงให้เห็นว่าการฟื้นตัวที่พุ่งแรงในปี 2566–2567
-          เริ่มแผ่วลงและทรงตัวในช่วงปี 2568–2569
-        </p>
-        <div class="explain-box">
-          <strong>วิธีอ่าน:</strong> กราฟแสดงรายได้จากผู้เยี่ยมเยียนรวมทั้งประเทศ 77 จังหวัดรายเดือน (ล้านบาท)
-          สามารถเลื่อนเมาส์บนกราฟหรือลากแถบเวลาเพื่อดูตัวเลขแต่ละเดือนได้
-        </div>
-        <div class="callout">
-          <div class="callout-label">STARTING QUESTION</div>
-          <p class="callout-text">
-            รายได้รวม 2.14 ล้านล้านบาทแต่โตเพียง +0.7% YoY — แรงส่งการท่องเที่ยวกำลังชะลอตัวที่จุดไหน?
+  <main class="stage-wrap">
+    <!-- SLIDE 1: เริ่มต้น -->
+    <section id="slide-1" class="slide active" aria-label="สไลด์ 1 เริ่มต้น">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">บทที่ 1 · เริ่มต้น · TOURISM IS BACK, RIGHT?</div>
+          <h1 class="slide-title">“ท่องเที่ยวฟื้นแล้วใช่ไหม?” — รายได้ 2.14 ล้านล้าน แต่โตแค่ +0.7%</h1>
+          <p class="slide-lead">
+            รายได้ท่องเที่ยวรวมทั้งประเทศ 77 จังหวัดช่วง ม.ค.–ก.ย. 2569 อยู่ที่ 2.14 ล้านล้านบาท
+            แต่เมื่อเทียบปีก่อนกลับเติบโตเพียง +0.7% สะท้อนว่าแรงส่งการฟื้นตัวเริ่มแผ่วลง
           </p>
         </div>
+        <button id="s1Replay" class="btn-ghost" type="button">↻ เล่นกราฟซ้ำ</button>
       </div>
 
-      <div class="visual reveal reveal-delay-1">
-        <div class="visual-head">
+      <div class="stat-strip">
+        <div class="stat-box accent-indigo">
+          <div class="stat-label">รายได้รวม ม.ค.–ก.ย. 2569 (77 จังหวัด)</div>
+          <div class="stat-num" id="kpiTotal">0.00 ล้านล้าน</div>
+          <div class="stat-sub">2,136,818 ล้านบาท (ราคาปัจจุบัน)</div>
+        </div>
+        <div class="stat-box accent-terra">
+          <div class="stat-label">การเติบโตเทียบปีก่อน (YoY)</div>
+          <div class="stat-num" id="kpiYoY">+0.0%</div>
+          <div class="stat-sub">ชะลอลงมากจากช่วงฟื้นตัวปี 2566–2567</div>
+        </div>
+        <div class="stat-box accent-sage">
+          <div class="stat-label">เดือนที่กำลังดูบนกราฟ</div>
+          <div class="stat-num" id="s1CurMonth" style="font-size:24px;">ก.ย. 2569</div>
+          <div class="stat-sub" id="s1CurDetail">รายได้รายเดือนและอัตรา YoY</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
           <div>
-            <h3>รายได้ท่องเที่ยวรวมรายเดือนของไทย</h3>
-            <p class="visual-sub">ม.ค. 2566 – ก.ย. 2569 · รวม 77 จังหวัด (ล้านบาท · ราคาปัจจุบัน)</p>
-          </div>
-          <div class="scene-tools">
-            <button id="s1PlayPause" class="btn btn-mini" type="button">▶ เล่นซีน 1</button>
+            <h2 class="panel-title">รายได้จากผู้เยี่ยมเยียนรวมรายเดือนของไทย (ม.ค. 2566 – ก.ย. 2569)</h2>
+            <p class="panel-sub">แท่งสีเข้มคือช่วง ม.ค.–ก.ย. 2569 · เลื่อนเมาส์หรือลากแถบด้านล่างเพื่อดูตัวเลขรายเดือน</p>
           </div>
         </div>
-
-        <div class="kpi-grid">
-          <div class="kpi-card emerald">
-            <div class="kpi-label">รายได้รวม ม.ค.–ก.ย. 2569</div>
-            <div class="kpi-val" id="kpiTotal">0.00 ล้านล้าน</div>
-            <div class="kpi-desc">2,136,818 ล้านบาท (77 จังหวัด)</div>
-          </div>
-          <div class="kpi-card amber">
-            <div class="kpi-label">การเติบโตเทียบปีก่อน (YoY)</div>
-            <div class="kpi-val" id="kpiYoY">+0.0%</div>
-            <div class="kpi-desc">ม.ค.–ก.ย. 2569 เทียบ ม.ค.–ก.ย. 2568</div>
-          </div>
-        </div>
-
-        <div class="ticker-bar">
-          <div class="ticker-date" id="s1TickerDate">ก.ย. 2569</div>
-          <div class="ticker-vals">
-            <span style="color:var(--emerald)">รายได้เดือนนี้: <strong id="s1TickerRec">-</strong> ลบ.</span>
-            <span style="color:var(--amber)">YoY: <strong id="s1TickerYoY">-</strong></span>
-          </div>
-        </div>
-
         <div class="chart-wrap">
-          <svg id="s1Svg" class="chart" viewBox="0 0 740 270" role="img" aria-label="Monthly national tourism receipts"></svg>
-          <div id="s1Tooltip" class="chart-tooltip"></div>
+          <svg id="s1Svg" class="chart" viewBox="0 0 980 285" role="img" aria-label="Monthly Thailand tourism revenue bars and trend"></svg>
+          <div id="s1Tip" class="tip"></div>
         </div>
+        <div class="scrubber-bar">
+          <span>ม.ค. 2566</span>
+          <input id="s1Scrub" type="range" min="0" max="44" value="44" aria-label="เลือกเดือน" />
+          <span>ก.ย. 2569</span>
+        </div>
+      </div>
 
-        <div class="scrubber-row">
-          <span style="font-size:11px;color:var(--muted);font-weight:700;">ม.ค. 2566</span>
-          <input id="s1Scrubber" type="range" min="0" max="44" value="44" aria-label="Timeline scrubber" />
-          <span style="font-size:11px;color:var(--muted);font-weight:700;">ก.ย. 2569</span>
-        </div>
-
-        <div class="caption">
-          ข้อมูลรวม 77 จังหวัด ไม่มีค่าว่าง · ม.ค.–ก.ย. 2569 รวม 2,136,818 ล้านบาท (+0.73% YoY)
-        </div>
+      <div class="source-strip">
+        <span>แหล่งข้อมูล: กระทรวงการท่องเที่ยวและกีฬา (รวบรวมโดย patcha535-ops · 3,465 แถว = 77 จังหวัด × 45 เดือน)</span>
+        <span>รายได้เป็นราคาปัจจุบัน ไม่ปรับเงินเฟ้อ</span>
       </div>
     </section>
 
-    <!-- SCENE 2 -->
-    <section id="s2" class="story">
-      <div class="narrative reveal">
-        <div class="chapter">02 · ปัญหา · BUT LOOK AT THE BIGGER PICTURE...</div>
-        <h2>“แต่ลองดูภาพใหญ่”</h2>
-        <p>
-          เมื่อเจาะลึกลงไปที่ <strong>5 จังหวัดอันดับต้น</strong> (กรุงเทพฯ ภูเก็ต ชลบุรี สุราษฎร์ธานี และเชียงใหม่)
-          พบว่ากลุ่ม Top 5 ถือสัดส่วนรายได้รวมเกือบ <strong>70%</strong> (69.5%) ของทั้งประเทศ
-          แต่กลับสร้างส่วนเพิ่มของรายได้ในปี 2569 ได้เพียง <strong>40%</strong> (39.8%) เท่านั้น
-        </p>
-        <p>
-          ที่สำคัญ รายได้ของกลุ่ม Top 5 ยังเคย <strong>หดตัวต่ำกว่าปีก่อน (&lt; 0% YoY) ติดต่อกันถึง 8 เดือน</strong>
-          ตั้งแต่ <strong>ก.พ.–ก.ย. 2568</strong> สะท้อนว่าเมืองหลักเดิมหลายแห่งกำลังชะลอตัว
-        </p>
-        <div class="callout">
-          <div class="callout-label">THE PROBLEM</div>
-          <p class="callout-text">
-            เมืองหลัก Top 5 แบกสัดส่วนรายได้ถึง 70% แต่สร้างแรงโตได้เพียง 40% และเพิ่งผ่านช่วงติดลบยาว 8 เดือนติด
+    <!-- SLIDE 2: ปัญหา -->
+    <section id="slide-2" class="slide" aria-label="สไลด์ 2 ปัญหา">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">บทที่ 2 · ปัญหา · BUT LOOK AT THE BIGGER PICTURE...</div>
+          <h1 class="slide-title">“แต่ลองดูภาพใหญ่” — Top 5 ถือรายได้ 70% แต่สร้างส่วนเพิ่มแค่ 40%</h1>
+          <p class="slide-lead">
+            5 จังหวัดอันดับต้น (กรุงเทพฯ ภูเก็ต ชลบุรี สุราษฎร์ธานี เชียงใหม่) แบกสัดส่วนรายได้ถึง 70%
+            แต่สร้างส่วนเพิ่มของรายได้เพียง 40% และเคยติดลบ YoY ติดต่อกันถึง 8 เดือน (ก.พ.–ก.ย. 2568)
           </p>
         </div>
+        <button id="s2Replay" class="btn-ghost" type="button">↻ เล่นกราฟซ้ำ</button>
       </div>
 
-      <div class="visual reveal reveal-delay-1">
-        <div class="visual-head">
-          <div>
-            <h3>สัดส่วนรายได้ Top 5 vs แนวโน้ม YoY รายเดือน</h3>
-            <p class="visual-sub">Top 5: กรุงเทพฯ ภูเก็ต ชลบุรี สุราษฎร์ธานี เชียงใหม่</p>
-          </div>
-          <div class="scene-tools">
-            <button id="s2Replay" class="btn btn-mini" type="button">↻ เล่นซ้ำ</button>
-          </div>
-        </div>
-
-        <div class="s2-split">
-          <div class="sub-panel">
-            <div class="sub-panel-title">Top 5 ถือรายได้ 70% แต่สร้างส่วนเพิ่มแค่ 40%</div>
-            <div class="sub-panel-sub">เปรียบเทียบสัดส่วนในกลุ่ม Top 5 (ม.ค.–ก.ย. 2569)</div>
-            <svg id="s2BarSvg" class="chart" viewBox="0 0 280 230" role="img" aria-label="Top 5 share 70% vs 40%"></svg>
-          </div>
-
-          <div class="sub-panel">
-            <div class="sub-panel-title">Top 5 ติดลบ YoY ติดต่อกัน 8 เดือน (ก.พ.–ก.ย. 2568)</div>
-            <div class="sub-panel-sub">อัตราเติบโต YoY รายเดือน (%) · ม.ค. 2567 – ก.ย. 2569</div>
-            <div class="chart-wrap">
-              <svg id="s2LineSvg" class="chart" viewBox="0 0 400 230" role="img" aria-label="Top 5 monthly YoY trend"></svg>
-              <div id="s2Tooltip" class="chart-tooltip"></div>
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">สัดส่วนรายได้ vs สัดส่วนการเติบโต (Top 5)</h2>
+              <p class="panel-sub">เปรียบเทียบ ม.ค.–ก.ย. 2569 เทียบช่วงเดียวกันปีก่อน</p>
             </div>
           </div>
+
+          <div class="rings-row">
+            <div class="ring-card">
+              <svg id="ring70" viewBox="0 0 130 130" width="126" height="126" aria-label="70% revenue share"></svg>
+              <div class="ring-label">สัดส่วนรายได้รวม</div>
+              <div class="ring-sub">ค่าจริง 69.53% ของทั้งประเทศ</div>
+            </div>
+            <div class="ring-card">
+              <svg id="ring40" viewBox="0 0 130 130" width="126" height="126" aria-label="40% growth share"></svg>
+              <div class="ring-label">สัดส่วนส่วนเพิ่มรายได้</div>
+              <div class="ring-sub">ค่าจริง 39.82% ของส่วนเพิ่มรวม</div>
+            </div>
+          </div>
+
+          <div class="insight-note">
+            <strong>ข้อสังเกตสำคัญ:</strong> แม้งบและฐานนักท่องเที่ยวจะกระจุกใน Top 5 ถึง 70% แต่เครื่องยนต์การเติบโตของกลุ่มเมืองหลักกำลังอ่อนแรงลง
+          </div>
         </div>
 
-        <div class="caption">
-          สัดส่วนรายได้ Top 5 = 69.53% · สัดส่วนส่วนเพิ่มรายได้ Top 5 = 39.82% · ช่วงแถบสีแดงคือ 8 เดือนที่ Top 5 มี YoY &lt; 0% ติดต่อกัน (ก.พ.–ก.ย. 2568)
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">รายได้กลุ่ม Top 5 ต่ำกว่าปีก่อนติดต่อกัน 8 เดือน (ก.พ.–ก.ย. 2568)</h2>
+              <p class="panel-sub">อัตราการเปลี่ยนแปลงรายเดือน YoY (%) · ม.ค. 2567 – ก.ย. 2569</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="s2LineSvg" class="chart" viewBox="0 0 560 275" role="img" aria-label="Top 5 monthly YoY trend"></svg>
+            <div id="s2Tip" class="tip"></div>
+          </div>
         </div>
+      </div>
+
+      <div class="source-strip">
+        <span>Top 5 จัดกลุ่มตามรายได้ ม.ค.–ก.ย. 2569: กรุงเทพมหานคร ภูเก็ต ชลบุรี สุราษฎร์ธานี เชียงใหม่</span>
+        <span>แถบสีส้มแดงแสดงช่วง YoY &lt; 0% ติดต่อกัน 8 เดือน</span>
       </div>
     </section>
 
-    <!-- SCENE 3 -->
-    <section id="s3" class="story">
-      <div class="narrative reveal">
-        <div class="chapter">03 · ปัญหา → โอกาส · NORTHERN PROVINCES SHOW PROMISE!</div>
-        <h2>“ภาคเหนือมีแนวโน้มดี”</h2>
-        <p>
-          ท่ามกลางการชะลอตัวของภาพรวม เมื่อแยกดูรายภูมิภาคพบว่า <strong>ภาคเหนือเติบโต +3.5%</strong>
-          (+3.52%) ซึ่ง<strong>เร็วที่สุดในทั้ง 6 ภูมิภาค</strong> ขณะที่ภาคใต้ (-0.3%) และภาคตะวันออก (-2.0%) อยู่ในแดนลบ
-        </p>
-        <p>
-          เมื่อเจาะดูในกลุ่ม Top 5 จังหวัดรายได้สูงสุด <strong>เชียงใหม่เติบโต +3.4%</strong> (+3.36%)
-          นำหน้ากรุงเทพฯ (+2.1%) สุราษฎร์ธานี (+1.6%) ภูเก็ต (-1.0%) และชลบุรี (-2.9%) อย่างชัดเจน
-        </p>
-        <div class="explain-box">
-          <strong>Interactive Filter:</strong> ลองเปลี่ยนตัวกรองด้านขวาเพื่อเปรียบเทียบจังหวัดชั้นนำในแต่ละภูมิภาค
-          หรือเทียบอันดับ Top 5 ระดับประเทศได้ทันที
-        </div>
-        <div class="callout">
-          <div class="callout-label">THE OPPORTUNITY</div>
-          <p class="callout-text">
-            ภาคเหนือโตเร็วสุดใน 6 ภูมิภาค (+3.5%) และเชียงใหม่โตเร็วสุดในกลุ่ม Top 5 (+3.4%)
+    <!-- SLIDE 3: ปัญหา -> โอกาส -->
+    <section id="slide-3" class="slide" aria-label="สไลด์ 3 โอกาส">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">บทที่ 3 · ปัญหา → โอกาส · NORTHERN PROVINCES SHOW PROMISE!</div>
+          <h1 class="slide-title">“ภาคเหนือมีแนวโน้มดี” — โต +3.5% เร็วสุดใน 6 ภูมิภาค เชียงใหม่นำ Top 5 (+3.4%)</h1>
+          <p class="slide-lead">
+            ท่ามกลางเมืองหลักที่ชะลอตัว ภาคเหนือเติบโตสูงสุดในประเทศ (+3.5%) และเชียงใหม่คือจังหวัดที่เติบโตเร็วที่สุดในกลุ่ม Top 5 (+3.4%)
           </p>
         </div>
+        <button id="s3Replay" class="btn-ghost" type="button">↻ เล่นกราฟซ้ำ</button>
       </div>
 
-      <div class="visual reveal reveal-delay-1">
-        <div class="visual-head">
-          <div>
-            <h3>ภาคเหนือเติบโตเร็วที่สุดใน 6 ภูมิภาค และเชียงใหม่นำ Top 5</h3>
-            <p class="visual-sub">อัตราเติบโตรายได้ท่องเที่ยว ม.ค.–ก.ย. 2569 เทียบปีก่อน (% YoY)</p>
+      <div class="pill-bar" id="regionPills" role="tablist" aria-label="ตัวกรองภูมิภาคและกลุ่ม Top 5">
+        <button class="fpill active" data-key="North" type="button">ภาคเหนือ (+3.5%)</button>
+        <button class="fpill" data-key="TOP5" type="button">เทียบกลุ่ม Top 5 ประเทศ</button>
+        <button class="fpill" data-key="Northeast" type="button">ภาคอีสาน (+2.4%)</button>
+        <button class="fpill" data-key="Bangkok" type="button">กรุงเทพฯ (+2.1%)</button>
+        <button class="fpill" data-key="Central" type="button">ภาคกลาง (+1.6%)</button>
+        <button class="fpill" data-key="South" type="button">ภาคใต้ (-0.3%)</button>
+        <button class="fpill" data-key="East" type="button">ภาคตะวันออก (-2.0%)</button>
+      </div>
+
+      <div class="grid-equal">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">อันดับการเติบโต 6 ภูมิภาค (Lollipop Chart)</h2>
+              <p class="panel-sub">อัตราเติบโต YoY ม.ค.–ก.ย. 2569 เทียบปีก่อน (%)</p>
+            </div>
           </div>
-          <div class="scene-tools">
-            <button id="s3Replay" class="btn btn-mini" type="button">↻ เล่นซ้ำ</button>
+          <div class="chart-wrap">
+            <svg id="s3LollipopSvg" class="chart" viewBox="0 0 500 250" role="img" aria-label="6 regions lollipop chart"></svg>
           </div>
         </div>
 
-        <div class="chart-wrap">
-          <svg id="s3RegSvg" class="chart" viewBox="0 0 680 210" role="img" aria-label="6 regions YoY growth"></svg>
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title" id="s3ProvTitle">จังหวัดรายได้สูงสุดในภาคเหนือ (% YoY)</h2>
+              <p class="panel-sub">คลิกปุ่มตัวกรองด้านบนเพื่อสลับดูภูมิภาคอื่นหรือกลุ่ม Top 5</p>
+            </div>
+          </div>
+          <div class="chart-wrap">
+            <svg id="s3ProvSvg" class="chart" viewBox="0 0 500 250" role="img" aria-label="Filtered provincial growth"></svg>
+          </div>
         </div>
+      </div>
 
-        <div class="filter-bar">
-          <span class="filter-label">ตัวกรองเจาะลึกรายจังหวัด (เหมือน Dashboard Part C):</span>
-          <select id="regionFilter" class="filter-select" aria-label="เลือกภูมิภาคหรือกลุ่ม Top 5">
-            <option value="North" selected>ภาคเหนือ (North) · +3.5%</option>
-            <option value="TOP5">เปรียบเทียบกลุ่ม Top 5 ระดับประเทศ</option>
-            <option value="Northeast">ภาคตะวันออกเฉียงเหนือ · +2.4%</option>
-            <option value="Bangkok">กรุงเทพมหานคร · +2.1%</option>
-            <option value="Central">ภาคกลาง · +1.6%</option>
-            <option value="South">ภาคใต้ · -0.3%</option>
-            <option value="East">ภาคตะวันออก · -2.0%</option>
-          </select>
-        </div>
-
-        <div class="chart-wrap">
-          <svg id="s3ProvSvg" class="chart" viewBox="0 0 680 185" role="img" aria-label="Filtered provincial YoY growth"></svg>
-        </div>
-
-        <div class="caption">
-          เชียงใหม่ ม.ค.–ก.ย. 2569 รายได้ 81,657 ล้านบาท (+3.36% YoY) · ภาคเหนือรวม 172,905 ล้านบาท (+3.52% YoY)
-        </div>
+      <div class="source-strip">
+        <span>ภาคเหนือรวม ม.ค.–ก.ย. 2569: 172,905 ล้านบาท (+3.52% YoY) · เชียงใหม่: 81,657 ล้านบาท (+3.36% YoY)</span>
+        <span>Dashboard Interactive Filter (Part C)</span>
       </div>
     </section>
 
-    <!-- SCENE 4 -->
-    <section id="s4" class="story">
-      <div class="narrative reveal">
-        <div class="chapter">04 · ทางออก · LET'S CONSIDER REALLOCATING...</div>
-        <h2>“ลองพิจารณา Reallocation”</h2>
-        <p>
-          จากกราฟ <strong>Small Multiples</strong> แยกทั้ง 6 ภูมิภาค จะเห็นชัดว่าทุกภูมิภาคมีแรงเติบโตชะลอตัวลงจากฐานสูงปี 2567
-          แต่ <strong>ภาคเหนือ</strong> สามารถรักษาระดับการเติบโตในแดนบวกได้สม่ำเสมอกว่าภูมิภาคอื่น
-        </p>
-        <p>
-          <strong>ข้อเสนอต่อผู้อำนวยการฝ่ายการตลาดในประเทศ:</strong> อนุมัติเพิ่มงบส่งเสริมการท่องเที่ยวของ
-          <strong>เชียงใหม่ +20% สำหรับ Q1 2570 (ม.ค.–มี.ค. 2570)</strong> โดยโยกจากงบเดิมของจังหวัดที่ชะลอตัว
-          ภายในเดือน ธ.ค. 2569 และติดตามผลเทียบกับฐาน Q1 2569 (รายได้ <strong>31,177 ล้านบาท</strong> โต <strong>+4.0%</strong>)
-        </p>
-        <div class="explain-box">
-          <strong>ตัวชี้วัดความสำเร็จ (KPI):</strong> รายได้ท่องเที่ยวของจังหวัดเชียงใหม่ใน Q1 2570
-          ต้องเติบโตไม่ต่ำกว่าอัตราการเติบโตของ Q1 2569 (+4.0% YoY)
-        </div>
-      </div>
-
-      <div class="visual reveal reveal-delay-1">
-        <div class="visual-head">
-          <div>
-            <h3>Small Multiples ทั้ง 6 ภูมิภาค (YoY % รายเดือน)</h3>
-            <p class="visual-sub">ม.ค. 2567 – ก.ย. 2569 · ทุกภูมิภาคชะลอลง แต่ภาคเหนือยืนแกร่งที่สุด</p>
-          </div>
-          <div class="scene-tools">
-            <button id="s4Replay" class="btn btn-mini" type="button">↻ เล่นซ้ำ</button>
-          </div>
-        </div>
-
-        <div id="smGrid" class="sm-grid"></div>
-
-        <div id="decisionCard" class="decision">
-          <div class="decision-eyebrow">CALL TO ACTION · Q1 2570 (ม.ค.–มี.ค. 2570)</div>
-          <h3>+20% BUDGET REALLOCATION TO CHIANG MAI</h3>
-          <p>
-            ขอให้ผู้อำนวยการฝ่ายการตลาดในประเทศอนุมัติเพิ่มงบส่งเสริมการท่องเที่ยวของเชียงใหม่ 20% สำหรับ Q1 2570
-            โดยโยกจากงบเดิมของจังหวัดที่ชะลอตัว ภายในเดือน ธ.ค. 2569 และติดตามผลเมื่อสิ้นไตรมาส
+    <!-- SLIDE 4: ทางออก -->
+    <section id="slide-4" class="slide" aria-label="สไลด์ 4 ทางออก">
+      <div class="slide-header">
+        <div>
+          <div class="slide-kicker">บทที่ 4 · ทางออก · LET'S CONSIDER REALLOCATING...</div>
+          <h1 class="slide-title">“ลองพิจารณา Reallocation” — เพิ่มงบเชียงใหม่ +20% ใน Q1 2570</h1>
+          <p class="slide-lead">
+            Small Multiples ทั้ง 6 ภูมิภาคชี้ว่าทุกภูมิภาคชะลอลงจากปี 2567 แต่ภาคเหนือยังแข็งแกร่งที่สุด จึงเสนอโยกงบจากจังหวัดที่ชะลอตัวมาทดลองเพิ่มให้เชียงใหม่ 1 ไตรมาส
           </p>
-          <div class="decision-kpis">
-            <div class="dkpi">ฐาน Q1 2569 เชียงใหม่: <strong>31,177 ล้านบาท</strong></div>
-            <div class="dkpi">เติบโต Q1 2569 vs Q1 2568: <strong>+4.0%</strong></div>
-            <div class="dkpi">เป้าหมายทดลอง 1 ไตรมาส: <strong>Q1 2570 โต ≥ +4.0%</strong></div>
+        </div>
+        <button id="s4Replay" class="btn-ghost" type="button">↻ เล่นกราฟซ้ำ</button>
+      </div>
+
+      <div class="grid-2">
+        <div class="panel">
+          <div class="panel-head">
+            <div>
+              <h2 class="panel-title">Small Multiples: แนวโน้ม YoY รายเดือนทั้ง 6 ภูมิภาค</h2>
+              <p class="panel-sub">ม.ค. 2567 – ก.ย. 2569 · เส้นประคือ 0% YoY (เอาเมาส์ชี้เพื่อดูรายเดือน)</p>
+            </div>
           </div>
-          <div class="decision-note">
-            หมายเหตุ: สัดส่วน 20% และแหล่งงบเป็นข้อเสนอเชิงนโยบาย ไม่ได้คำนวณจากข้อมูล จึงเสนอเป็นการทดลอง 1 ไตรมาสพร้อมตัวชี้วัดคือรายได้เชียงใหม่ Q1 2570 โตไม่ต่ำกว่า Q1 2569
-          </div>
+          <div id="smGrid" class="sm-grid"></div>
         </div>
 
-        <div class="caption">
-          เส้นประแนวนอนในแต่ละช่องคือระดับ 0% YoY · สามารถเอาเมาส์ชี้บนแต่ละกราฟเพื่อดูค่ารายเดือนได้
+        <div id="policyCard" class="policy-brief">
+          <div>
+            <span class="policy-badge">CALL TO ACTION · ทดลอง 1 ไตรมาส</span>
+            <div class="policy-hero-num">+20% งบส่งเสริมเชียงใหม่</div>
+            <p class="policy-text">
+              ขอให้ผู้อำนวยการฝ่ายการตลาดในประเทศอนุมัติเพิ่มงบส่งเสริมการท่องเที่ยวของ<strong>เชียงใหม่ 20%</strong>
+              สำหรับ <strong>Q1 2570 (ม.ค.–มี.ค. 2570)</strong> โดยโยกจากงบเดิมของจังหวัดที่ชะลอตัวภายในเดือน ธ.ค. 2569
+              และติดตามผลเทียบกับ Q1 2569 เมื่อสิ้นไตรมาส
+            </p>
+          </div>
+
+          <div class="policy-metrics">
+            <div class="pm-item">
+              <div class="pm-lbl">รายได้เชียงใหม่ Q1 2569</div>
+              <div class="pm-val">31,177 ล้านบาท</div>
+            </div>
+            <div class="pm-item">
+              <div class="pm-lbl">เติบโต Q1 2569 vs Q1 2568</div>
+              <div class="pm-val" style="color:var(--sage);">+4.0% YoY</div>
+            </div>
+          </div>
+
+          <div class="policy-disclaimer">
+            <strong>ตัวชี้วัด (KPI):</strong> รายได้เชียงใหม่ Q1 2570 โตไม่ต่ำกว่า Q1 2569 (+4.0%)<br />
+            <strong>หมายเหตุ:</strong> สัดส่วน 20% และแหล่งงบเป็นข้อเสนอเชิงนโยบาย ไม่ได้คำนวณจากข้อมูล จึงเสนอเป็นการทดลอง 1 ไตรมาสพร้อมตัวชี้วัดชัดเจน
+          </div>
         </div>
       </div>
-    </section>
 
-    <div class="source-box">
-      <strong>แหล่งข้อมูล:</strong> ข้อมูลสถิติการท่องเที่ยวรายเดือนระดับจังหวัดของกระทรวงการท่องเที่ยวและกีฬา
-      ที่ <code>patcha535-ops</code> รวบรวมเป็นไฟล์บน GitHub (<code>tourism_panel_clean.csv</code> / <code>panel.csv</code>)
-      จำนวน 3,465 แถว = 77 จังหวัด × 45 เดือน (ม.ค. 2566 – ก.ย. 2569) ไม่มีค่าว่าง ไม่ตัดแถวใดออก ·
-      <strong>ข้อจำกัดข้อมูล:</strong> รายได้เป็นราคาปัจจุบัน ไม่ปรับเงินเฟ้อ
-    </div>
+      <div class="source-strip">
+        <span>แหล่งข้อมูล: กระทรวงการท่องเที่ยวและกีฬา (ชุดข้อมูล panel.csv โดย patcha535-ops · 77 จังหวัด × 45 เดือน ไม่ตัดแถวใดออก)</span>
+        <span>รายได้ราคาปัจจุบัน ไม่ปรับเงินเฟ้อ</span>
+      </div>
+    </section>
   </main>
 
-  <footer>
-    <div class="footer-inner">
-      <strong>THAILAND TOURISM · DATA STORY</strong>
-      <span>77 Provinces · Jan 2023 – Sep 2026 (ม.ค. 2566 – ก.ย. 2569)</span>
+  <!-- Bottom Slide Presentation Dock -->
+  <nav class="dock" aria-label="ตัวควบคุมสไลด์">
+    <button id="prevBtn" class="dock-btn" type="button">← ก่อนหน้า</button>
+    <div class="step-dots">
+      <button class="sdot active" data-slide="0" type="button">1 เริ่มต้น</button>
+      <button class="sdot" data-slide="1" type="button">2 ปัญหา</button>
+      <button class="sdot" data-slide="2" type="button">3 โอกาส</button>
+      <button class="sdot" data-slide="3" type="button">4 ทางออก</button>
     </div>
-  </footer>
-
-  <div id="storyHud" aria-live="polite">
-    <span id="hudLabel">ซีน 1 / 4</span>
-    <div class="hud-bar-wrap"><div id="hudBar" class="hud-bar"></div></div>
-    <button id="hudStopBtn" class="hud-stop" type="button">หยุด</button>
-  </div>
+    <button id="nextBtn" class="dock-btn" type="button">ถัดไป →</button>
+    <button id="autoBtn" class="dock-btn dock-play" type="button">▶ เล่นอัตโนมัติ 24 วิ</button>
+    <div id="autoProg" class="auto-progress"><div id="autoFill" class="auto-fill"></div></div>
+  </nav>
 
   <script>
     (function () {
       'use strict';
 
-      // Embedded verified dataset computed directly from panel.csv (3,465 rows, 0 fabrication)
       const DATA = {
   "months45": [
     "2023-01",
@@ -1351,510 +1435,418 @@
   }
 };
 
-      const TH_MONTHS = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
-      function fmtMonthTh(ym) {
+      const TH_M = ['ม.ค.', 'ก.พ.', 'มี.ค.', 'เม.ย.', 'พ.ค.', 'มิ.ย.', 'ก.ค.', 'ส.ค.', 'ก.ย.', 'ต.ค.', 'พ.ย.', 'ธ.ค.'];
+      function fmtM(ym) {
         const [y, m] = ym.split('-').map(Number);
-        return TH_MONTHS[m - 1] + ' ' + String(y + 543).slice(2);
+        return TH_M[m - 1] + ' ' + (y + 543);
       }
-      function fmtMonthFullTh(ym) {
+      function fmtMShort(ym) {
         const [y, m] = ym.split('-').map(Number);
-        return TH_MONTHS[m - 1] + ' ' + (y + 543);
+        return TH_M[m - 1] + ' ' + String(y + 543).slice(2);
       }
-
       const REG_TH = {
-        North: 'ภาคเหนือ',
-        Northeast: 'ภาคอีสาน',
-        Bangkok: 'กรุงเทพฯ',
-        Central: 'ภาคกลาง',
-        South: 'ภาคใต้',
-        East: 'ภาคตะวันออก'
+        North: 'ภาคเหนือ', Northeast: 'ภาคอีสาน', Bangkok: 'กรุงเทพฯ',
+        Central: 'ภาคกลาง', South: 'ภาคใต้', East: 'ภาคตะวันออก'
       };
 
-      const SVG_NS = 'http://www.w3.org/2000/svg';
+      const NS = 'http://www.w3.org/2000/svg';
       function el(tag, attrs, parent) {
-        const node = document.createElementNS(SVG_NS, tag);
-        if (attrs) {
-          for (const [k, v] of Object.entries(attrs)) node.setAttribute(k, String(v));
-        }
-        if (parent) parent.appendChild(node);
-        return node;
+        const n = document.createElementNS(NS, tag);
+        if (attrs) for (const [k, v] of Object.entries(attrs)) n.setAttribute(k, String(v));
+        if (parent) parent.appendChild(n);
+        return n;
       }
 
       // =========================================================================
-      // SCENE 1: MONTHLY NATIONAL RECEIPTS + KPI COUNT-UP
+      // SLIDE 1: 45-MONTH BAR + LINE HYBRID TIMELINE
       // =========================================================================
       const s1Svg = document.getElementById('s1Svg');
+      const s1Tip = document.getElementById('s1Tip');
+      const s1Scrub = document.getElementById('s1Scrub');
       const kpiTotal = document.getElementById('kpiTotal');
       const kpiYoY = document.getElementById('kpiYoY');
-      const s1TickerDate = document.getElementById('s1TickerDate');
-      const s1TickerRec = document.getElementById('s1TickerRec');
-      const s1TickerYoY = document.getElementById('s1TickerYoY');
-      const s1Scrubber = document.getElementById('s1Scrubber');
-      const s1PlayPause = document.getElementById('s1PlayPause');
-      const s1Tooltip = document.getElementById('s1Tooltip');
+      const s1CurMonth = document.getElementById('s1CurMonth');
+      const s1CurDetail = document.getElementById('s1CurDetail');
 
       const m45 = DATA.months45;
       const rec45 = DATA.natMonthlyMTHB;
-      const minR = 140000, maxR = 310000;
-      const s1X = (i) => 62 + (i * (695 - 62)) / 44;
-      const s1Y = (v) => 228 - ((v - minR) / (maxR - minR)) * (228 - 22);
+      const maxR = 310000;
+      const s1X = (i) => 62 + i * ((950 - 62) / 44);
+      const s1Y = (v) => 242 - (v / maxR) * (242 - 24);
 
-      [150000, 200000, 250000, 300000].forEach(v => {
+      [100000, 200000, 300000].forEach(v => {
         const y = s1Y(v);
-        el('line', { x1: 62, y1: y, x2: 700, y2: y, stroke: '#e5ece9', 'stroke-width': '1' }, s1Svg);
-        const t = el('text', { x: 54, y: y + 4, 'text-anchor': 'end', fill: '#5f706b', 'font-size': '10.5' }, s1Svg);
+        el('line', { x1: 56, y1: y, x2: 960, y2: y, stroke: '#e8dfd5', 'stroke-width': '1' }, s1Svg);
+        const t = el('text', { x: 48, y: y + 4, 'text-anchor': 'end', fill: '#786f66', 'font-size': '11' }, s1Svg);
         t.textContent = (v / 1000).toLocaleString() + 'k';
       });
+      el('line', { x1: 56, y1: 242, x2: 960, y2: 242, stroke: '#b8ada0', 'stroke-width': '1.2' }, s1Svg);
 
-      [
-        { i: 0, lbl: '2566' },
-        { i: 12, lbl: '2567' },
-        { i: 24, lbl: '2568' },
-        { i: 36, lbl: '2569' }
-      ].forEach(tk => {
-        const x = s1X(tk.i);
-        el('line', { x1: x, y1: 228, x2: x, y2: 234, stroke: '#93a6a0', 'stroke-width': '1' }, s1Svg);
-        const t = el('text', { x, y: 250, 'text-anchor': 'middle', fill: '#5f706b', 'font-size': '11', 'font-weight': '700' }, s1Svg);
-        t.textContent = tk.lbl;
+      [{ i: 0, l: '2566' }, { i: 12, l: '2567' }, { i: 24, l: '2568' }, { i: 36, l: '2569 (ม.ค.–ก.ย.)' }].forEach(tk => {
+        const t = el('text', { x: s1X(tk.i), y: 266, 'text-anchor': tk.i === 36 ? 'start' : 'middle', fill: '#4a423c', 'font-size': '11.5', 'font-weight': '700' }, s1Svg);
+        t.textContent = tk.l;
       });
 
-      // Highlight Jan-Sep 2569 window
-      el('rect', {
-        x: s1X(36), y: 22, width: s1X(44) - s1X(36), height: 206,
-        fill: 'rgba(5, 150, 105, 0.08)', rx: 4
-      }, s1Svg);
-      const winLbl = el('text', {
-        x: (s1X(36) + s1X(44)) / 2, y: 36, 'text-anchor': 'middle',
-        fill: '#059669', 'font-size': '10', 'font-weight': '800'
-      }, s1Svg);
-      winLbl.textContent = 'ม.ค.–ก.ย. 2569 (+0.7%)';
+      const s1Bars = rec45.map((v, i) => {
+        const is2026 = i >= 36;
+        return el('rect', {
+          x: (s1X(i) - 6.5).toFixed(1),
+          y: 242,
+          width: 13,
+          height: 0,
+          rx: 3,
+          fill: is2026 ? '#c2410c' : '#d5c7b8'
+        }, s1Svg);
+      });
 
-      const ghostPts1 = rec45.map((v, i) => `${s1X(i).toFixed(1)},${s1Y(v).toFixed(1)}`).join(' ');
-      el('polyline', { points: ghostPts1, fill: 'none', stroke: 'rgba(5,150,105,0.16)', 'stroke-width': '2' }, s1Svg);
-
-      const areaPath1 = el('path', { d: '', fill: 'rgba(5,150,105,0.10)' }, s1Svg);
-      const activeLine1 = el('polyline', {
-        points: '', fill: 'none', stroke: '#059669', 'stroke-width': '3',
+      const s1Trend = el('polyline', {
+        points: '', fill: 'none', stroke: '#1f1a17', 'stroke-width': '2.4',
         'stroke-linecap': 'round', 'stroke-linejoin': 'round'
       }, s1Svg);
-      const playhead1 = el('line', {
-        x1: 62, y1: 22, x2: 62, y2: 228,
-        stroke: 'rgba(15,42,36,0.2)', 'stroke-width': '1.2', 'stroke-dasharray': '3 3'
-      }, s1Svg);
-      const dot1 = el('circle', { cx: 62, cy: s1Y(rec45[0]), r: 5.5, fill: '#059669', stroke: '#fff', 'stroke-width': '2' }, s1Svg);
-      const hoverRect1 = el('rect', { x: 62, y: 18, width: 638, height: 215, fill: 'transparent', style: 'cursor:crosshair' }, s1Svg);
-
-      let s1Idx = 44, s1Raf = null, s1Playing = false;
-
-      function getYoYForMonthIdx(i) {
-        if (i < 12) return null;
-        return DATA.natMonthlyYoY[i - 12];
-      }
+      const s1Dot = el('circle', { cx: s1X(0), cy: 242, r: 5, fill: '#c2410c', stroke: '#fff', 'stroke-width': '2' }, s1Svg);
+      const s1Hover = el('rect', { x: 56, y: 18, width: 904, height: 228, fill: 'transparent', style: 'cursor:crosshair' }, s1Svg);
 
       function renderS1(idx) {
         idx = Math.max(0, Math.min(44, Math.round(idx)));
-        s1Idx = idx;
-        s1Scrubber.value = String(idx);
-
+        s1Scrub.value = String(idx);
         const pts = [];
-        for (let i = 0; i <= idx; i++) pts.push(`${s1X(i).toFixed(1)},${s1Y(rec45[i]).toFixed(1)}`);
-        activeLine1.setAttribute('points', pts.join(' '));
-        areaPath1.setAttribute('d', `M ${s1X(0).toFixed(1)},228 L ${pts.join(' L ')} L ${s1X(idx).toFixed(1)},228 Z`);
+        for (let i = 0; i < 45; i++) {
+          if (i <= idx) {
+            const y = s1Y(rec45[i]);
+            s1Bars[i].setAttribute('y', y.toFixed(1));
+            s1Bars[i].setAttribute('height', (242 - y).toFixed(1));
+            s1Bars[i].setAttribute('opacity', i === idx ? '1' : '0.88');
+            pts.push(`${s1X(i).toFixed(1)},${y.toFixed(1)}`);
+          } else {
+            s1Bars[i].setAttribute('y', '242');
+            s1Bars[i].setAttribute('height', '0');
+          }
+        }
+        s1Trend.setAttribute('points', pts.join(' '));
+        s1Dot.setAttribute('cx', s1X(idx));
+        s1Dot.setAttribute('cy', s1Y(rec45[idx]));
 
-        const cx = s1X(idx), cy = s1Y(rec45[idx]);
-        playhead1.setAttribute('x1', cx); playhead1.setAttribute('x2', cx);
-        dot1.setAttribute('cx', cx); dot1.setAttribute('cy', cy);
-
-        s1TickerDate.textContent = fmtMonthFullTh(m45[idx]);
-        s1TickerRec.textContent = rec45[idx].toLocaleString();
-        const yoy = getYoYForMonthIdx(idx);
-        s1TickerYoY.textContent = yoy === null ? 'ปีฐาน 2566' : (yoy > 0 ? '+' : '') + yoy.toFixed(1) + '%';
-        s1TickerYoY.style.color = yoy === null ? '#5f706b' : (yoy < 0 ? '#dc2626' : '#059669');
+        s1CurMonth.textContent = fmtM(m45[idx]);
+        const yoy = idx >= 12 ? DATA.natMonthlyYoY[idx - 12] : null;
+        s1CurDetail.textContent = `${rec45[idx].toLocaleString()} ลบ. · ${yoy === null ? 'ปีฐาน 2566' : 'YoY ' + (yoy > 0 ? '+' : '') + yoy.toFixed(1) + '%'}`;
       }
 
-      function stopS1() {
+      s1Hover.addEventListener('mousemove', (e) => {
+        const r = s1Svg.getBoundingClientRect();
+        const sx = ((e.clientX - r.left) / r.width) * 980;
+        const i = Math.max(0, Math.min(44, Math.round(((sx - 62) / (950 - 62)) * 44)));
+        const yoy = i >= 12 ? DATA.natMonthlyYoY[i - 12] : null;
+        s1Tip.innerHTML =
+          `<strong>${fmtM(m45[i])}</strong><br>รายได้รวม: <strong>${rec45[i].toLocaleString()}</strong> ลบ.<br>` +
+          `YoY: <strong>${yoy === null ? 'ปีฐาน' : (yoy > 0 ? '+' : '') + yoy.toFixed(2) + '%'}</strong>`;
+        s1Tip.style.left = Math.max(66, Math.min(r.width - 66, (s1X(i) / 980) * r.width)) + 'px';
+        s1Tip.style.top = Math.max(48, (s1Y(rec45[i]) / 285) * r.height) + 'px';
+        s1Tip.classList.add('show');
+      });
+      s1Hover.addEventListener('mouseleave', () => s1Tip.classList.remove('show'));
+
+      let s1Raf = null;
+      function playS1(dur = 3600) {
         if (s1Raf) cancelAnimationFrame(s1Raf);
-        s1Raf = null; s1Playing = false;
-        s1PlayPause.textContent = '▶ เล่นซีน 1';
-      }
-
-      function playS1(durationMs = 4600, fromStart = true) {
-        stopS1();
-        s1Playing = true;
-        s1PlayPause.textContent = '⏸ หยุด';
-        const startIdx = fromStart || s1Idx >= 44 ? 0 : s1Idx;
         const t0 = performance.now();
-        const span = 44 - startIdx;
-        const dur = Math.max(400, durationMs * (span / 44));
-
         function step(now) {
-          if (!s1Playing) return;
           const p = Math.min(1, (now - t0) / dur);
-          const ease = p < 0.5 ? 2 * p * p : 1 - Math.pow(-2 * p + 2, 2) / 2;
-          renderS1(startIdx + ease * span);
+          const ease = 1 - Math.pow(1 - p, 2.2);
+          renderS1(ease * 44);
           kpiTotal.textContent = (2.14 * ease).toFixed(2) + ' ล้านล้าน';
           kpiYoY.textContent = '+' + (0.7 * ease).toFixed(1) + '%';
-          if (p < 1) {
-            s1Raf = requestAnimationFrame(step);
-          } else {
-            renderS1(44);
-            kpiTotal.textContent = '2.14 ล้านล้าน';
-            kpiYoY.textContent = '+0.7%';
-            stopS1();
-          }
+          if (p < 1) s1Raf = requestAnimationFrame(step);
+          else { renderS1(44); kpiTotal.textContent = '2.14 ล้านล้าน'; kpiYoY.textContent = '+0.7%'; }
         }
         s1Raf = requestAnimationFrame(step);
       }
-
-      s1PlayPause.addEventListener('click', () => s1Playing ? stopS1() : playS1(4600, s1Idx >= 44));
-      s1Scrubber.addEventListener('input', (e) => { stopS1(); renderS1(Number(e.target.value)); });
-
-      hoverRect1.addEventListener('mousemove', (e) => {
-        const rect = s1Svg.getBoundingClientRect();
-        const sx = ((e.clientX - rect.left) / rect.width) * 740;
-        const i = Math.max(0, Math.min(44, Math.round(((sx - 62) / (695 - 62)) * 44)));
-        const pxX = (s1X(i) / 740) * rect.width;
-        const pxY = (s1Y(rec45[i]) / 270) * rect.height;
-        const yoy = getYoYForMonthIdx(i);
-        s1Tooltip.innerHTML =
-          `<strong>${fmtMonthFullTh(m45[i])}</strong><br>` +
-          `รายได้รวม: <strong>${rec45[i].toLocaleString()}</strong> ล้านบาท<br>` +
-          `YoY: <strong>${yoy === null ? 'ปีฐาน' : (yoy > 0 ? '+' : '') + yoy.toFixed(2) + '%'}</strong>`;
-        s1Tooltip.style.left = Math.max(70, Math.min(rect.width - 70, pxX)) + 'px';
-        s1Tooltip.style.top = Math.max(50, pxY) + 'px';
-        s1Tooltip.classList.add('show');
-      });
-      hoverRect1.addEventListener('mouseleave', () => s1Tooltip.classList.remove('show'));
-      renderS1(0);
+      s1Scrub.addEventListener('input', (e) => { if (s1Raf) cancelAnimationFrame(s1Raf); renderS1(Number(e.target.value)); });
+      document.getElementById('s1Replay').addEventListener('click', () => playS1(3600));
 
       // =========================================================================
-      // SCENE 2: 70% vs 40% BARS + TOP 5 MONTHLY YoY (8 NEGATIVE MONTHS)
+      // SLIDE 2: ANIMATED RING GAUGES (70% vs 40%) + TOP 5 YoY AREA/LINE
       // =========================================================================
-      const s2BarSvg = document.getElementById('s2BarSvg');
+      function makeRing(svgId, color) {
+        const svg = document.getElementById(svgId);
+        const r = 48, C = 2 * Math.PI * r;
+        el('circle', { cx: 65, cy: 65, r, fill: 'none', stroke: '#e6ddd2', 'stroke-width': '12' }, svg);
+        const arc = el('circle', {
+          cx: 65, cy: 65, r, fill: 'none', stroke: color, 'stroke-width': '12',
+          'stroke-linecap': 'round', 'stroke-dasharray': C.toFixed(2),
+          'stroke-dashoffset': C.toFixed(2), transform: 'rotate(-90 65 65)'
+        }, svg);
+        const txt = el('text', {
+          x: 65, y: 72, 'text-anchor': 'middle', fill: '#1f1a17',
+          'font-size': '24', 'font-weight': '800'
+        }, svg);
+        txt.textContent = '0%';
+        return {
+          set(pct) {
+            arc.setAttribute('stroke-dashoffset', (C * (1 - pct / 100)).toFixed(2));
+            txt.textContent = Math.round(pct) + '%';
+          }
+        };
+      }
+      const r70 = makeRing('ring70', '#2c4257');
+      const r40 = makeRing('ring40', '#c2410c');
+
       const s2LineSvg = document.getElementById('s2LineSvg');
-      const s2Tooltip = document.getElementById('s2Tooltip');
-      const s2Replay = document.getElementById('s2Replay');
-
-      // Left: Vertical bars 70% vs 40%
-      el('line', { x1: 30, y1: 185, x2: 255, y2: 185, stroke: '#93a6a0', 'stroke-width': '1.3' }, s2BarSvg);
-      const b70 = el('rect', { x: 56, y: 185, width: 58, height: 0, rx: 6, fill: '#0f2a24' }, s2BarSvg);
-      const b40 = el('rect', { x: 162, y: 185, width: 58, height: 0, rx: 6, fill: '#d97706' }, s2BarSvg);
-      const t70 = el('text', { x: 85, y: 175, 'text-anchor': 'middle', fill: '#0f2a24', 'font-size': '18', 'font-weight': '800' }, s2BarSvg);
-      const t40 = el('text', { x: 191, y: 175, 'text-anchor': 'middle', fill: '#d97706', 'font-size': '18', 'font-weight': '800' }, s2BarSvg);
-      const l70a = el('text', { x: 85, y: 204, 'text-anchor': 'middle', fill: '#172622', 'font-size': '11', 'font-weight': '700' }, s2BarSvg);
-      l70a.textContent = 'สัดส่วนรายได้รวม';
-      const l70b = el('text', { x: 85, y: 218, 'text-anchor': 'middle', fill: '#5f706b', 'font-size': '10' }, s2BarSvg);
-      l70b.textContent = '(69.5%)';
-      const l40a = el('text', { x: 191, y: 204, 'text-anchor': 'middle', fill: '#172622', 'font-size': '11', 'font-weight': '700' }, s2BarSvg);
-      l40a.textContent = 'สัดส่วนส่วนเพิ่มรายได้';
-      const l40b = el('text', { x: 191, y: 218, 'text-anchor': 'middle', fill: '#5f706b', 'font-size': '10' }, s2BarSvg);
-      l40b.textContent = '(39.8%)';
-
-      // Right: Top 5 Monthly YoY (2024-01..2026-09, 33 months)
+      const s2Tip = document.getElementById('s2Tip');
       const ym33 = DATA.yoyMonths33;
       const t5YoY = DATA.top5MonthlyYoY;
-      const s2X = (i) => 42 + (i * (382 - 42)) / 32;
-      const s2Y = (v) => 126 - v * 2.7; // 0% -> 126, +30% -> 45, -15% -> 166.5
+      const s2X = (i) => 46 + i * ((540 - 46) / 32);
+      const s2Y = (v) => 152 - v * 3.2; // 0% -> 152, +30% -> 56, -15% -> 200
 
       [-10, 0, 15, 30].forEach(v => {
         const y = s2Y(v);
         el('line', {
-          x1: 42, y1: y, x2: 382, y2: y,
-          stroke: v === 0 ? '#5f706b' : '#e6eeea',
+          x1: 46, y1: y, x2: 540, y2: y,
+          stroke: v === 0 ? '#1f1a17' : '#ece4da',
           'stroke-width': v === 0 ? '1.3' : '1',
           'stroke-dasharray': v === 0 ? '4 3' : ''
         }, s2LineSvg);
-        const t = el('text', { x: 36, y: y + 3.5, 'text-anchor': 'end', fill: '#5f706b', 'font-size': '10' }, s2LineSvg);
+        const t = el('text', { x: 38, y: y + 4, 'text-anchor': 'end', fill: '#786f66', 'font-size': '10.5' }, s2LineSvg);
         t.textContent = (v > 0 ? '+' : '') + v + '%';
       });
-
-      // Red highlight band for 8 consecutive negative months: 2025-02 (idx 13) to 2025-09 (idx 20)
-      const negBand = el('rect', {
-        x: s2X(13) - 4, y: s2Y(0), width: s2X(20) - s2X(13) + 8, height: s2Y(-13) - s2Y(0),
-        fill: 'rgba(220, 38, 38, 0.13)', rx: 4, opacity: 0
-      }, s2LineSvg);
-      const negLbl = el('text', {
-        x: (s2X(13) + s2X(20)) / 2, y: s2Y(-13) + 14, 'text-anchor': 'middle',
-        fill: '#dc2626', 'font-size': '10', 'font-weight': '800', opacity: 0
-      }, s2LineSvg);
-      negLbl.textContent = 'ติดลบ 8 เดือนติด (ก.พ.–ก.ย. 68)';
-
       [{ i: 0, l: '2567' }, { i: 12, l: '2568' }, { i: 24, l: '2569' }].forEach(tk => {
-        const t = el('text', { x: s2X(tk.i), y: 214, 'text-anchor': 'middle', fill: '#5f706b', 'font-size': '10.5' }, s2LineSvg);
+        const t = el('text', { x: s2X(tk.i), y: 256, 'text-anchor': 'middle', fill: '#4a423c', 'font-size': '11', 'font-weight': '700' }, s2LineSvg);
         t.textContent = tk.l;
       });
 
-      const ghost2 = t5YoY.map((v, i) => `${s2X(i).toFixed(1)},${s2Y(v).toFixed(1)}`).join(' ');
-      el('polyline', { points: ghost2, fill: 'none', stroke: 'rgba(15,42,36,0.14)', 'stroke-width': '1.6' }, s2LineSvg);
+      const s2Band = el('rect', {
+        x: s2X(13) - 5, y: s2Y(0), width: s2X(20) - s2X(13) + 10, height: s2Y(-13) - s2Y(0),
+        fill: 'rgba(194, 65, 12, 0.14)', rx: 6, opacity: 0
+      }, s2LineSvg);
+      const s2BandTxt = el('text', {
+        x: (s2X(13) + s2X(20)) / 2, y: s2Y(-13) + 18, 'text-anchor': 'middle',
+        fill: '#c2410c', 'font-size': '11', 'font-weight': '800', opacity: 0
+      }, s2LineSvg);
+      s2BandTxt.textContent = 'ติดลบ 8 เดือนติด (ก.พ.–ก.ย. 2568)';
 
-      const line2 = el('polyline', {
-        points: '', fill: 'none', stroke: '#0f2a24', 'stroke-width': '2.4',
+      const s2Line = el('polyline', {
+        points: '', fill: 'none', stroke: '#1f1a17', 'stroke-width': '2.6',
         'stroke-linecap': 'round', 'stroke-linejoin': 'round'
       }, s2LineSvg);
-      const negDotsGroup = el('g', {}, s2LineSvg);
-      const head2 = el('circle', { cx: s2X(0), cy: s2Y(t5YoY[0]), r: 4.5, fill: '#dc2626', stroke: '#fff', 'stroke-width': '1.8' }, s2LineSvg);
-      const hover2 = el('rect', { x: 42, y: 18, width: 342, height: 185, fill: 'transparent', style: 'cursor:crosshair' }, s2LineSvg);
+      const s2NegDots = el('g', {}, s2LineSvg);
+      const s2Head = el('circle', { cx: s2X(0), cy: s2Y(t5YoY[0]), r: 5, fill: '#c2410c', stroke: '#fff', 'stroke-width': '2' }, s2LineSvg);
+      const s2Hover = el('rect', { x: 46, y: 20, width: 494, height: 220, fill: 'transparent', style: 'cursor:crosshair' }, s2LineSvg);
 
-      hover2.addEventListener('mousemove', (e) => {
-        const rect = s2LineSvg.getBoundingClientRect();
-        const sx = ((e.clientX - rect.left) / rect.width) * 400;
-        const i = Math.max(0, Math.min(32, Math.round(((sx - 42) / (382 - 42)) * 32)));
-        const pxX = (s2X(i) / 400) * rect.width;
-        const pxY = (s2Y(t5YoY[i]) / 230) * rect.height;
+      s2Hover.addEventListener('mousemove', (e) => {
+        const r = s2LineSvg.getBoundingClientRect();
+        const sx = ((e.clientX - r.left) / r.width) * 560;
+        const i = Math.max(0, Math.min(32, Math.round(((sx - 46) / (540 - 46)) * 32)));
         const v = t5YoY[i];
-        s2Tooltip.innerHTML =
-          `<strong>${fmtMonthFullTh(ym33[i])}</strong><br>` +
-          `Top 5 YoY: <strong style="color:${v < 0 ? '#fca5a5' : '#6ee7b7'}">${v > 0 ? '+' : ''}${v.toFixed(2)}%</strong>`;
-        s2Tooltip.style.left = Math.max(60, Math.min(rect.width - 60, pxX)) + 'px';
-        s2Tooltip.style.top = Math.max(46, pxY) + 'px';
-        s2Tooltip.classList.add('show');
+        s2Tip.innerHTML = `<strong>${fmtM(ym33[i])}</strong><br>Top 5 YoY: <strong style="color:${v < 0 ? '#fdba74' : '#5eead4'}">${v > 0 ? '+' : ''}${v.toFixed(2)}%</strong>`;
+        s2Tip.style.left = Math.max(64, Math.min(r.width - 64, (s2X(i) / 560) * r.width)) + 'px';
+        s2Tip.style.top = Math.max(46, (s2Y(v) / 275) * r.height) + 'px';
+        s2Tip.classList.add('show');
       });
-      hover2.addEventListener('mouseleave', () => s2Tooltip.classList.remove('show'));
+      s2Hover.addEventListener('mouseleave', () => s2Tip.classList.remove('show'));
 
       let s2Raf = null;
-      function playS2(durationMs = 2800) {
+      function playS2(dur = 2600) {
         if (s2Raf) cancelAnimationFrame(s2Raf);
-        negDotsGroup.innerHTML = '';
+        s2NegDots.innerHTML = '';
         const t0 = performance.now();
-
         function step(now) {
-          const p = Math.min(1, (now - t0) / durationMs);
+          const p = Math.min(1, (now - t0) / dur);
           const ease = 1 - Math.pow(1 - p, 3);
+          r70.set(69.53 * ease);
+          r40.set(39.82 * ease);
 
-          // Bars grow
-          const h70 = 135 * ease;
-          const h40 = 77 * ease;
-          b70.setAttribute('y', (185 - h70).toFixed(1));
-          b70.setAttribute('height', h70.toFixed(1));
-          t70.setAttribute('y', (177 - h70).toFixed(1));
-          t70.textContent = Math.round(70 * ease) + '%';
-
-          b40.setAttribute('y', (185 - h40).toFixed(1));
-          b40.setAttribute('height', h40.toFixed(1));
-          t40.setAttribute('y', (177 - h40).toFixed(1));
-          t40.textContent = Math.round(40 * ease) + '%';
-
-          // Line draws
           const idx = Math.round(ease * 32);
           const pts = [];
           for (let i = 0; i <= idx; i++) pts.push(`${s2X(i).toFixed(1)},${s2Y(t5YoY[i]).toFixed(1)}`);
-          line2.setAttribute('points', pts.join(' '));
-          head2.setAttribute('cx', s2X(idx));
-          head2.setAttribute('cy', s2Y(t5YoY[idx]));
+          s2Line.setAttribute('points', pts.join(' '));
+          s2Head.setAttribute('cx', s2X(idx));
+          s2Head.setAttribute('cy', s2Y(t5YoY[idx]));
 
-          // Highlight 8 consecutive negative months once reached
           if (idx >= 13) {
-            const bandAlpha = Math.min(1, (idx - 12) / 6);
-            negBand.setAttribute('opacity', bandAlpha.toFixed(2));
-            negLbl.setAttribute('opacity', bandAlpha.toFixed(2));
-            negDotsGroup.innerHTML = '';
+            const a = Math.min(1, (idx - 12) / 5);
+            s2Band.setAttribute('opacity', a.toFixed(2));
+            s2BandTxt.setAttribute('opacity', a.toFixed(2));
+            s2NegDots.innerHTML = '';
             for (let k = 13; k <= Math.min(20, idx); k++) {
-              el('circle', { cx: s2X(k), cy: s2Y(t5YoY[k]), r: 3.3, fill: '#dc2626' }, negDotsGroup);
+              el('circle', { cx: s2X(k), cy: s2Y(t5YoY[k]), r: 3.8, fill: '#c2410c' }, s2NegDots);
             }
           } else {
-            negBand.setAttribute('opacity', '0');
-            negLbl.setAttribute('opacity', '0');
+            s2Band.setAttribute('opacity', '0');
+            s2BandTxt.setAttribute('opacity', '0');
           }
-
           if (p < 1) s2Raf = requestAnimationFrame(step);
         }
         s2Raf = requestAnimationFrame(step);
       }
-
-      s2Replay.addEventListener('click', () => playS2(2800));
+      document.getElementById('s2Replay').addEventListener('click', () => playS2(2600));
 
       // =========================================================================
-      // SCENE 3: 6 REGIONS BAR CHART + INTERACTIVE REGION / TOP-5 FILTER
+      // SLIDE 3: LOLLIPOP 6-REGION RANKING + PILL-FILTERED PROVINCE BARS
       // =========================================================================
-      const s3RegSvg = document.getElementById('s3RegSvg');
+      const s3LollipopSvg = document.getElementById('s3LollipopSvg');
       const s3ProvSvg = document.getElementById('s3ProvSvg');
-      const regionFilter = document.getElementById('regionFilter');
-      const s3Replay = document.getElementById('s3Replay');
-
+      const s3ProvTitle = document.getElementById('s3ProvTitle');
+      const pillButtons = Array.from(document.querySelectorAll('#regionPills .fpill'));
       const regSorted = [...DATA.regSummary].sort((a, b) => b.yoy - a.yoy);
-      const zeroX3 = 340;
-      const scale3 = 56; // 1% -> 56px
 
-      let s3RegBars = [];
-      function initS3Reg() {
-        s3RegSvg.innerHTML = '';
-        s3RegBars = [];
+      let activeFilter = 'North';
+      let lolItems = [];
+
+      function initLollipop() {
+        s3LollipopSvg.innerHTML = '';
+        lolItems = [];
+        const zX = 248, sc = 46; // -2% -> 156, +4% -> 432
         [-2, 0, 2, 4].forEach(v => {
-          const x = zeroX3 + v * scale3;
-          el('line', {
-            x1: x, y1: 14, x2: x, y2: 184,
-            stroke: v === 0 ? '#5f706b' : '#e6eeea',
-            'stroke-width': v === 0 ? '1.4' : '1'
-          }, s3RegSvg);
-          const t = el('text', { x, y: 201, 'text-anchor': 'middle', fill: '#5f706b', 'font-size': '10.5' }, s3RegSvg);
+          const x = zX + v * sc;
+          el('line', { x1: x, y1: 16, x2: x, y2: 218, stroke: v === 0 ? '#1f1a17' : '#ece4da', 'stroke-width': v === 0 ? '1.4' : '1' }, s3LollipopSvg);
+          const t = el('text', { x, y: 236, 'text-anchor': 'middle', fill: '#786f66', 'font-size': '10.5' }, s3LollipopSvg);
           t.textContent = (v > 0 ? '+' : '') + v + '%';
         });
 
         regSorted.forEach((r, i) => {
-          const y = 20 + i * 27;
+          const y = 32 + i * 33;
+          const isBest = r.id === 'North';
+          const color = isBest ? '#0f766e' : (r.yoy < 0 ? '#c2410c' : '#786f66');
           const lbl = el('text', {
-            x: 146, y: y + 14, 'text-anchor': 'end',
-            fill: r.id === 'North' ? '#059669' : '#172622',
-            'font-size': '12.5', 'font-weight': r.id === 'North' ? '800' : '600'
-          }, s3RegSvg);
+            x: 102, y: y + 4, 'text-anchor': 'end',
+            fill: isBest ? '#0f766e' : '#1f1a17',
+            'font-size': '12.5', 'font-weight': isBest ? '800' : '600'
+          }, s3LollipopSvg);
           lbl.textContent = REG_TH[r.id];
 
-          const color = r.id === 'North' ? '#059669' : (r.yoy < 0 ? '#dc2626' : '#64748b');
-          const rect = el('rect', { x: zeroX3, y, width: 0, height: 19, rx: 4, fill: color }, s3RegSvg);
-          const valT = el('text', {
-            x: zeroX3 + 6, y: y + 14,
-            fill: color, 'font-size': '12', 'font-weight': '800'
-          }, s3RegSvg);
-          s3RegBars.push({ r, rect, valT, y });
+          const stem = el('line', { x1: zX, y1: y, x2: zX, y2: y, stroke: color, 'stroke-width': isBest ? '3.2' : '2.2' }, s3LollipopSvg);
+          const dot = el('circle', { cx: zX, cy: y, r: isBest ? 7 : 5.5, fill: color, stroke: '#fff', 'stroke-width': '2' }, s3LollipopSvg);
+          const val = el('text', { x: zX + 10, y: y + 4, fill: color, 'font-size': '12', 'font-weight': '800' }, s3LollipopSvg);
+          lolItems.push({ r, stem, dot, val, zX, sc });
         });
       }
+      initLollipop();
 
-      let s3ProvBars = [];
-      function drawProvChart(filterKey, animate = true) {
+      function drawProv(key) {
+        activeFilter = key;
         s3ProvSvg.innerHTML = '';
-        s3ProvBars = [];
-        const list = filterKey === 'TOP5' ? DATA.top5Provs : (DATA.regTopProvs[filterKey] || []);
+        const list = key === 'TOP5' ? DATA.top5Provs : (DATA.regTopProvs[key] || []);
+        s3ProvTitle.textContent = key === 'TOP5'
+          ? 'เปรียบเทียบกลุ่ม Top 5 จังหวัดรายได้สูงสุด (% YoY)'
+          : `จังหวัดรายได้สูงสุดใน${REG_TH[key]} (% YoY)`;
+
         const maxAbs = Math.max(4, ...list.map(p => Math.abs(p.yoy)));
-        const zX = 340;
-        const sc = Math.min(44, 145 / maxAbs);
+        const zX = 250;
+        const sc = Math.min(38, 118 / maxAbs);
 
-        el('line', { x1: zX, y1: 14, x2: zX, y2: 162, stroke: '#5f706b', 'stroke-width': '1.3' }, s3ProvSvg);
-        const headerT = el('text', { x: 16, y: 12, fill: '#5f706b', 'font-size': '11', 'font-weight': '700' }, s3ProvSvg);
-        headerT.textContent = filterKey === 'TOP5'
-          ? 'กลุ่ม Top 5 จังหวัดรายได้สูงสุดของประเทศ (% YoY ม.ค.–ก.ย. 2569)'
-          : `จังหวัดรายได้สูงสุดใน${REG_TH[filterKey]} (% YoY ม.ค.–ก.ย. 2569)`;
-
-        list.forEach((p, i) => {
-          const y = 26 + i * 28;
+        el('line', { x1: zX, y1: 16, x2: zX, y2: 222, stroke: '#1f1a17', 'stroke-width': '1.3' }, s3ProvSvg);
+        const items = list.map((p, i) => {
+          const y = 26 + i * 38;
           const isCM = p.th === 'เชียงใหม่';
+          const color = isCM ? '#0f766e' : (p.yoy < 0 ? '#c2410c' : '#57534e');
           const lbl = el('text', {
-            x: 146, y: y + 15, 'text-anchor': 'end',
-            fill: isCM ? '#059669' : '#172622',
+            x: 112, y: y + 15, 'text-anchor': 'end',
+            fill: isCM ? '#0f766e' : '#1f1a17',
             'font-size': '12.5', 'font-weight': isCM ? '800' : '600'
           }, s3ProvSvg);
           lbl.textContent = p.th;
 
-          const color = isCM ? '#059669' : (p.yoy < 0 ? '#dc2626' : '#475569');
-          const rect = el('rect', { x: zX, y, width: 0, height: 20, rx: 4, fill: color }, s3ProvSvg);
-          const valT = el('text', { x: zX + 6, y: y + 15, fill: color, 'font-size': '12', 'font-weight': '800' }, s3ProvSvg);
-          s3ProvBars.push({ p, rect, valT, zX, sc });
+          const rect = el('rect', { x: zX, y, width: 0, height: 22, rx: 5, fill: color }, s3ProvSvg);
+          const val = el('text', { x: zX + 6, y: y + 15, fill: color, 'font-size': '12', 'font-weight': '800' }, s3ProvSvg);
+          return { p, rect, val };
         });
 
         const t0 = performance.now();
-        const dur = animate ? 1100 : 1;
         function step(now) {
-          const prog = Math.min(1, (now - t0) / dur);
+          const prog = Math.min(1, (now - t0) / 950);
           const ease = 1 - Math.pow(1 - prog, 3);
-          s3ProvBars.forEach(({ p, rect, valT, zX, sc }) => {
+          items.forEach(({ p, rect, val }) => {
             const cur = p.yoy * ease;
             const w = Math.abs(cur) * sc;
             if (cur >= 0) {
               rect.setAttribute('x', zX);
               rect.setAttribute('width', w.toFixed(1));
-              valT.setAttribute('x', (zX + w + 7).toFixed(1));
-              valT.setAttribute('text-anchor', 'start');
+              val.setAttribute('x', (zX + w + 8).toFixed(1));
+              val.setAttribute('text-anchor', 'start');
             } else {
               rect.setAttribute('x', (zX - w).toFixed(1));
               rect.setAttribute('width', w.toFixed(1));
-              valT.setAttribute('x', (zX - w - 7).toFixed(1));
-              valT.setAttribute('text-anchor', 'end');
+              val.setAttribute('x', (zX - w - 8).toFixed(1));
+              val.setAttribute('text-anchor', 'end');
             }
-            valT.textContent = (cur > 0 ? '+' : '') + cur.toFixed(1) + '%';
+            val.textContent = (cur > 0 ? '+' : '') + cur.toFixed(1) + '%';
           });
           if (prog < 1) requestAnimationFrame(step);
         }
         requestAnimationFrame(step);
       }
 
-      initS3Reg();
-
       let s3Raf = null;
-      function playS3(durationMs = 1600) {
+      function playS3(dur = 1350) {
         if (s3Raf) cancelAnimationFrame(s3Raf);
+        drawProv(activeFilter);
         const t0 = performance.now();
-        drawProvChart(regionFilter.value, true);
-
         function step(now) {
-          const p = Math.min(1, (now - t0) / durationMs);
+          const p = Math.min(1, (now - t0) / dur);
           const ease = 1 - Math.pow(1 - p, 3);
-          s3RegBars.forEach(({ r, rect, valT }) => {
+          lolItems.forEach(({ r, stem, dot, val, zX, sc }) => {
             const cur = r.yoy * ease;
-            const w = Math.abs(cur) * scale3;
-            if (cur >= 0) {
-              rect.setAttribute('x', zeroX3);
-              rect.setAttribute('width', w.toFixed(1));
-              valT.setAttribute('x', (zeroX3 + w + 7).toFixed(1));
-              valT.setAttribute('text-anchor', 'start');
-            } else {
-              rect.setAttribute('x', (zeroX3 - w).toFixed(1));
-              rect.setAttribute('width', w.toFixed(1));
-              valT.setAttribute('x', (zeroX3 - w - 7).toFixed(1));
-              valT.setAttribute('text-anchor', 'end');
-            }
-            valT.textContent = (cur > 0 ? '+' : '') + cur.toFixed(1) + '%';
+            const cx = zX + cur * sc;
+            stem.setAttribute('x2', cx.toFixed(1));
+            dot.setAttribute('cx', cx.toFixed(1));
+            val.setAttribute('x', (cur >= 0 ? cx + 11 : cx - 11).toFixed(1));
+            val.setAttribute('text-anchor', cur >= 0 ? 'start' : 'end');
+            val.textContent = (cur > 0 ? '+' : '') + cur.toFixed(1) + '%';
           });
           if (p < 1) s3Raf = requestAnimationFrame(step);
         }
         s3Raf = requestAnimationFrame(step);
       }
 
-      regionFilter.addEventListener('change', () => drawProvChart(regionFilter.value, true));
-      s3Replay.addEventListener('click', () => playS3(1600));
+      pillButtons.forEach(btn => {
+        btn.addEventListener('click', () => {
+          pillButtons.forEach(b => b.classList.remove('active'));
+          btn.classList.add('active');
+          drawProv(btn.dataset.key);
+        });
+      });
+      document.getElementById('s3Replay').addEventListener('click', () => playS3(1350));
 
       // =========================================================================
-      // SCENE 4: SMALL MULTIPLES (6 REGIONS) + DECISION CARD
+      // SLIDE 4: SMALL MULTIPLES (6 REGIONS) + POLICY BRIEF
       // =========================================================================
       const smGrid = document.getElementById('smGrid');
-      const decisionCard = document.getElementById('decisionCard');
-      const s4Replay = document.getElementById('s4Replay');
-
+      const policyCard = document.getElementById('policyCard');
       const smCharts = [];
+
       regSorted.forEach(reg => {
-        const card = document.createElement('div');
-        card.className = 'sm-card' + (reg.id === 'North' ? ' highlight' : '');
-        card.innerHTML =
-          `<div class="sm-head">` +
-            `<span class="sm-name">${REG_TH[reg.id]}</span>` +
-            `<span class="sm-yoy ${reg.yoy >= 0 ? 'pos' : 'neg'}">${reg.yoy > 0 ? '+' : ''}${reg.yoy.toFixed(1)}%</span>` +
-          `</div>` +
-          `<div class="chart-wrap"><svg class="chart" viewBox="0 0 210 102"></svg><div class="chart-tooltip"></div></div>`;
-        smGrid.appendChild(card);
+        const tile = document.createElement('div');
+        tile.className = 'sm-tile' + (reg.id === 'North' ? ' best' : '');
+        tile.innerHTML =
+          `<div class="sm-top"><span class="sm-name">${REG_TH[reg.id]}</span>` +
+          `<span class="sm-pct ${reg.yoy >= 0 ? 'pos' : 'neg'}">${reg.yoy > 0 ? '+' : ''}${reg.yoy.toFixed(1)}%</span></div>` +
+          `<div class="chart-wrap"><svg class="chart" viewBox="0 0 185 96"></svg><div class="tip"></div></div>`;
+        smGrid.appendChild(tile);
 
-        const svg = card.querySelector('svg');
-        const tip = card.querySelector('.chart-tooltip');
-        const color = reg.id === 'North' ? '#059669' : (reg.yoy < 0 ? '#dc2626' : '#64748b');
+        const svg = tile.querySelector('svg');
+        const tip = tile.querySelector('.tip');
+        const color = reg.id === 'North' ? '#0f766e' : (reg.yoy < 0 ? '#c2410c' : '#57534e');
+        const mx = (i) => 8 + i * ((177 - 8) / 32);
+        const my = (v) => 66 - Math.max(-20, Math.min(45, v)) * 1.25;
 
-        const mx = (i) => 10 + (i * (200 - 10)) / 32;
-        const my = (v) => {
-          const clamped = Math.max(-20, Math.min(45, v));
-          return 72 - clamped * 1.35; // 0% -> 72, +45% -> 11.25, -20% -> 99
-        };
-
-        el('line', { x1: 10, y1: 72, x2: 200, y2: 72, stroke: '#9aaea8', 'stroke-width': '1', 'stroke-dasharray': '3 2' }, svg);
-        const ghost = reg.monthlyYoY.map((v, i) => `${mx(i).toFixed(1)},${my(v).toFixed(1)}`).join(' ');
-        el('polyline', { points: ghost, fill: 'none', stroke: color, opacity: '0.16', 'stroke-width': '1.3' }, svg);
-
-        const active = el('polyline', {
-          points: '', fill: 'none', stroke: color, 'stroke-width': reg.id === 'North' ? '2.2' : '1.7',
-          'stroke-linecap': 'round', 'stroke-linejoin': 'round'
-        }, svg);
-        const dot = el('circle', { cx: mx(0), cy: my(reg.monthlyYoY[0]), r: 3, fill: color, stroke: '#fff', 'stroke-width': '1.2' }, svg);
-        const area = el('rect', { x: 8, y: 4, width: 194, height: 94, fill: 'transparent', style: 'cursor:crosshair' }, svg);
+        el('line', { x1: 8, y1: 66, x2: 177, y2: 66, stroke: '#b8ada0', 'stroke-width': '1', 'stroke-dasharray': '3 2' }, svg);
+        const active = el('polyline', { points: '', fill: 'none', stroke: color, 'stroke-width': reg.id === 'North' ? '2.3' : '1.7', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }, svg);
+        const dot = el('circle', { cx: mx(0), cy: my(reg.monthlyYoY[0]), r: 3.2, fill: color, stroke: '#fff', 'stroke-width': '1.2' }, svg);
+        const area = el('rect', { x: 6, y: 4, width: 173, height: 88, fill: 'transparent', style: 'cursor:crosshair' }, svg);
 
         area.addEventListener('mousemove', (e) => {
-          const rect = svg.getBoundingClientRect();
-          const sx = ((e.clientX - rect.left) / rect.width) * 210;
-          const i = Math.max(0, Math.min(32, Math.round(((sx - 10) / 190) * 32)));
+          const r = svg.getBoundingClientRect();
+          const sx = ((e.clientX - r.left) / r.width) * 185;
+          const i = Math.max(0, Math.min(32, Math.round(((sx - 8) / 169) * 32)));
           const v = reg.monthlyYoY[i];
-          tip.innerHTML = `<strong>${REG_TH[reg.id]} · ${fmtMonthTh(ym33[i])}</strong><br>YoY: <strong>${v > 0 ? '+' : ''}${v.toFixed(1)}%</strong>`;
-          tip.style.left = Math.max(46, Math.min(rect.width - 46, (mx(i) / 210) * rect.width)) + 'px';
-          tip.style.top = Math.max(36, (my(v) / 102) * rect.height) + 'px';
+          tip.innerHTML = `<strong>${REG_TH[reg.id]} · ${fmtMShort(ym33[i])}</strong><br>YoY: <strong>${v > 0 ? '+' : ''}${v.toFixed(1)}%</strong>`;
+          tip.style.left = Math.max(44, Math.min(r.width - 44, (mx(i) / 185) * r.width)) + 'px';
+          tip.style.top = Math.max(34, (my(v) / 96) * r.height) + 'px';
           tip.classList.add('show');
         });
         area.addEventListener('mouseleave', () => tip.classList.remove('show'));
 
         smCharts.push({
-          renderAt(idx) {
+          render(idx) {
             idx = Math.max(0, Math.min(32, Math.round(idx)));
             const pts = [];
             for (let i = 0; i <= idx; i++) pts.push(`${mx(i).toFixed(1)},${my(reg.monthlyYoY[i]).toFixed(1)}`);
@@ -1865,139 +1857,109 @@
         });
       });
 
-      let s4Raf = null, s4Timer = null;
-      function playS4(durationMs = 2600) {
+      let s4Raf = null, s4T = null;
+      function playS4(dur = 2300) {
         if (s4Raf) cancelAnimationFrame(s4Raf);
-        if (s4Timer) clearTimeout(s4Timer);
-        decisionCard.classList.remove('lit');
-
+        if (s4T) clearTimeout(s4T);
+        policyCard.classList.remove('lit');
         const t0 = performance.now();
         function step(now) {
-          const p = Math.min(1, (now - t0) / durationMs);
+          const p = Math.min(1, (now - t0) / dur);
           const ease = 1 - Math.pow(1 - p, 2.2);
-          smCharts.forEach(c => c.renderAt(ease * 32));
-          if (p < 1) {
-            s4Raf = requestAnimationFrame(step);
-          } else {
-            decisionCard.classList.add('lit');
-          }
+          smCharts.forEach(c => c.render(ease * 32));
+          if (p < 1) s4Raf = requestAnimationFrame(step);
+          else policyCard.classList.add('lit');
         }
         s4Raf = requestAnimationFrame(step);
-        s4Timer = setTimeout(() => decisionCard.classList.add('lit'), durationMs * 0.72);
+        s4T = setTimeout(() => policyCard.classList.add('lit'), dur * 0.65);
+      }
+      document.getElementById('s4Replay').addEventListener('click', () => playS4(2300));
+
+      // =========================================================================
+      // SLIDE DECK CONTROLLER + 24-SECOND AUTO-PLAY
+      // =========================================================================
+      const slides = [0, 1, 2, 3].map(i => document.getElementById('slide-' + (i + 1)));
+      const dots = Array.from(document.querySelectorAll('.sdot'));
+      const prevBtn = document.getElementById('prevBtn');
+      const nextBtn = document.getElementById('nextBtn');
+      const autoBtn = document.getElementById('autoBtn');
+      const autoProg = document.getElementById('autoProg');
+      const autoFill = document.getElementById('autoFill');
+      const slideCounter = document.getElementById('slideCounter');
+
+      let curSlide = 0;
+      let autoPlaying = false;
+      let autoTimers = [];
+      let autoRaf = null;
+
+      function goToSlide(idx, fromAuto = false) {
+        if (!fromAuto && autoPlaying) stopAuto();
+        curSlide = Math.max(0, Math.min(3, idx));
+        slides.forEach((s, i) => s.classList.toggle('active', i === curSlide));
+        dots.forEach((d, i) => d.classList.toggle('active', i === curSlide));
+        slideCounter.textContent = `สไลด์ ${curSlide + 1} / 4`;
+        prevBtn.disabled = curSlide === 0;
+        nextBtn.disabled = curSlide === 3;
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+
+        if (curSlide === 0) playS1(3600);
+        if (curSlide === 1) playS2(2600);
+        if (curSlide === 2) playS3(1350);
+        if (curSlide === 3) playS4(2300);
       }
 
-      s4Replay.addEventListener('click', () => playS4(2600));
-
-      // =========================================================================
-      // SCROLL PROGRESS, NAV ACTIVE & INTERSECTION OBSERVER
-      // =========================================================================
-      const progressBar = document.getElementById('progress');
-      const navLinks = Array.from(document.querySelectorAll('.nav a'));
-      const sections = ['s1', 's2', 's3', 's4'].map(id => document.getElementById(id));
-
-      function updateScrollUI() {
-        const docH = document.documentElement.scrollHeight - window.innerHeight;
-        const pct = docH > 0 ? Math.min(100, Math.max(0, (window.scrollY / docH) * 100)) : 0;
-        progressBar.style.width = pct.toFixed(1) + '%';
-        let cur = 's1';
-        const off = window.scrollY + window.innerHeight * 0.36;
-        sections.forEach(s => { if (s.offsetTop <= off) cur = s.id; });
-        navLinks.forEach(a => a.classList.toggle('active', a.dataset.scene === cur));
-      }
-      window.addEventListener('scroll', updateScrollUI, { passive: true });
-      updateScrollUI();
-
-      const revObs = new IntersectionObserver((entries) => {
-        entries.forEach(en => {
-          if (en.isIntersecting) { en.target.classList.add('visible'); revObs.unobserve(en.target); }
-        });
-      }, { threshold: 0.14 });
-      document.querySelectorAll('.reveal').forEach(n => revObs.observe(n));
-
-      const played = { s1: false, s2: false, s3: false, s4: false };
-      const secObs = new IntersectionObserver((entries) => {
-        entries.forEach(en => {
-          if (!en.isIntersecting) return;
-          const id = en.target.id;
-          if (played[id]) return;
-          played[id] = true;
-          if (id === 's1') playS1(4600, true);
-          if (id === 's2') playS2(2800);
-          if (id === 's3') playS3(1600);
-          if (id === 's4') playS4(2600);
-        });
-      }, { threshold: 0.28 });
-      sections.forEach(s => secObs.observe(s));
-
-      // =========================================================================
-      // 24-SECOND AUTO-PLAY STORY MODE (Part D1 Animation 10–30s)
-      // =========================================================================
-      const playStoryBtn = document.getElementById('playStoryBtn');
-      const heroPlayBtn = document.getElementById('heroPlayBtn');
-      const storyHud = document.getElementById('storyHud');
-      const hudLabel = document.getElementById('hudLabel');
-      const hudBar = document.getElementById('hudBar');
-      const hudStopBtn = document.getElementById('hudStopBtn');
-
-      let storyPlaying = false, storyTimers = [], hudRaf = null;
-
-      function stopStory() {
-        storyPlaying = false;
-        storyTimers.forEach(t => clearTimeout(t));
-        storyTimers = [];
-        if (hudRaf) cancelAnimationFrame(hudRaf);
-        hudRaf = null;
-        storyHud.classList.remove('show');
-        playStoryBtn.classList.remove('playing');
-        playStoryBtn.textContent = '▶ เล่นเรื่องราวอัตโนมัติ (24 วิ)';
+      function stopAuto() {
+        autoPlaying = false;
+        autoTimers.forEach(t => clearTimeout(t));
+        autoTimers = [];
+        if (autoRaf) cancelAnimationFrame(autoRaf);
+        autoRaf = null;
+        autoBtn.classList.remove('playing');
+        autoBtn.textContent = '▶ เล่นอัตโนมัติ 24 วิ';
+        autoProg.classList.remove('show');
       }
 
-      function startStory() {
-        if (storyPlaying) { stopStory(); return; }
-        storyPlaying = true;
-        playStoryBtn.classList.add('playing');
-        playStoryBtn.textContent = '⏹ หยุดเล่นอัตโนมัติ';
-        storyHud.classList.add('show');
-        played.s1 = played.s2 = played.s3 = played.s4 = true;
+      function startAuto() {
+        if (autoPlaying) { stopAuto(); return; }
+        autoPlaying = true;
+        autoBtn.classList.add('playing');
+        autoBtn.textContent = '⏹ หยุดเล่น';
+        autoProg.classList.add('show');
 
         const TOTAL = 24000;
         const t0 = performance.now();
         function tick(now) {
-          if (!storyPlaying) return;
+          if (!autoPlaying) return;
           const elap = now - t0;
-          hudBar.style.width = Math.min(100, (elap / TOTAL) * 100).toFixed(1) + '%';
-          if (elap < TOTAL) hudRaf = requestAnimationFrame(tick);
-          else stopStory();
+          autoFill.style.width = Math.min(100, (elap / TOTAL) * 100).toFixed(1) + '%';
+          if (elap < TOTAL) autoRaf = requestAnimationFrame(tick);
+          else stopAuto();
         }
-        hudRaf = requestAnimationFrame(tick);
+        autoRaf = requestAnimationFrame(tick);
 
-        hudLabel.textContent = 'ซีน 1 / 4 · ท่องเที่ยวฟื้นแล้วใช่ไหม?';
-        document.getElementById('s1').scrollIntoView({ behavior: 'smooth', block: 'start' });
-        storyTimers.push(setTimeout(() => playS1(5200, true), 450));
-
-        storyTimers.push(setTimeout(() => {
-          hudLabel.textContent = 'ซีน 2 / 4 · ภาพใหญ่ Top 5';
-          document.getElementById('s2').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(() => playS2(3000), 450);
-        }, 6500));
-
-        storyTimers.push(setTimeout(() => {
-          hudLabel.textContent = 'ซีน 3 / 4 · ภาคเหนือ & เชียงใหม่';
-          regionFilter.value = 'North';
-          document.getElementById('s3').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(() => playS3(1800), 450);
-        }, 12500));
-
-        storyTimers.push(setTimeout(() => {
-          hudLabel.textContent = 'ซีน 4 / 4 · โยกงบ +20% สู่เชียงใหม่';
-          document.getElementById('s4').scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(() => playS4(2800), 450);
-        }, 18000));
+        // 4 slides × 6 seconds = 24 seconds
+        goToSlide(0, true);
+        autoTimers.push(setTimeout(() => goToSlide(1, true), 6000));
+        autoTimers.push(setTimeout(() => {
+          pillButtons.forEach(b => b.classList.toggle('active', b.dataset.key === 'North'));
+          activeFilter = 'North';
+          goToSlide(2, true);
+        }, 12000));
+        autoTimers.push(setTimeout(() => goToSlide(3, true), 18000));
       }
 
-      playStoryBtn.addEventListener('click', startStory);
-      heroPlayBtn.addEventListener('click', startStory);
-      hudStopBtn.addEventListener('click', stopStory);
+      prevBtn.addEventListener('click', () => goToSlide(curSlide - 1));
+      nextBtn.addEventListener('click', () => goToSlide(curSlide + 1));
+      dots.forEach(d => d.addEventListener('click', () => goToSlide(Number(d.dataset.slide))));
+      autoBtn.addEventListener('click', startAuto);
+
+      window.addEventListener('keydown', (e) => {
+        if (e.key === 'ArrowRight') goToSlide(curSlide + 1);
+        if (e.key === 'ArrowLeft') goToSlide(curSlide - 1);
+      });
+
+      // Start on Slide 1 with initial animation
+      goToSlide(0);
     })();
   </script>
 </body>
